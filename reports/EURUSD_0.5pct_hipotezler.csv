@@ -1,0 +1,328 @@
+tf,cls,level,size,swing,side,test,basari_pct,ort_tepki_pct,A_2023_24_pct,B_2025_26_pct,n_A,n_B,hipotez,fark_vs_ortalama,tutarli
+H4,3,L,2,False,-1,86,40.7,0.524,36.2,46.2,47.0,39.0,"H4 buyuk 'dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",12.5,True
+H4,1,O,0,False,1,101,37.6,0.489,42.0,33.3,50.0,51.0,"H4 kucuk 'yukselen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",9.4,True
+H4,1,L,0,False,1,66,36.4,0.501,44.1,28.1,34.0,32.0,"H4 kucuk 'yukselen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",8.2,False
+H4,3,L,1,False,1,113,36.3,0.43,22.7,44.9,44.0,69.0,"H4 normal 'dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",8.1,False
+D1,0,L,1,False,-1,80,36.2,0.516,40.9,30.6,44.0,36.0,"D1 normal 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",8.0,True
+H4,0,H,1,False,1,208,36.1,0.46,34.0,38.1,103.0,105.0,"H4 normal 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",7.9,True
+H1,2,L,2,False,-1,128,35.9,0.418,42.5,25.0,80.0,48.0,"H1 buyuk 'doji/kararsiz' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",7.7,False
+H4,3,H,1,True,1,64,35.9,0.46,40.0,31.0,35.0,29.0,"H4 normal 'dusen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",7.7,True
+H4,4,C,2,False,1,107,35.5,0.373,41.3,27.3,63.0,44.0,"H4 buyuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",7.3,False
+H1,1,H,0,True,1,124,35.5,0.433,27.7,44.1,65.0,59.0,"H1 kucuk 'yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",7.3,False
+H1,2,O,2,False,1,105,35.2,0.478,29.8,41.7,57.0,48.0,"H1 buyuk 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",7.0,True
+H4,4,L,1,False,1,122,35.2,0.425,35.6,34.9,59.0,63.0,"H4 normal 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",7.0,True
+H4,0,C,1,False,1,202,35.1,0.438,34.9,35.4,106.0,96.0,"H4 normal 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",6.9,True
+H4,1,L,2,False,-1,117,35.0,0.459,45.1,27.3,51.0,66.0,"H4 buyuk 'yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",6.8,False
+H1,3,H,0,True,1,80,35.0,0.399,34.8,35.3,46.0,34.0,"H1 kucuk 'dusen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",6.8,True
+D1,0,H,1,False,1,69,34.8,0.485,33.3,36.7,39.0,30.0,"D1 normal 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",6.6,True
+H1,0,L,1,False,1,230,34.8,0.442,26.3,43.1,114.0,116.0,"H1 normal 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",6.6,False
+H1,5,L,1,False,1,193,34.7,0.458,32.9,35.9,76.0,117.0,"H1 normal 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",6.5,True
+H1,0,H,0,False,1,467,34.5,0.436,33.3,35.8,249.0,218.0,"H1 kucuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",6.3,True
+H1,4,L,1,False,1,540,34.1,0.427,28.3,38.9,244.0,296.0,"H1 normal 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",5.9,True
+H4,1,H,2,False,1,82,34.1,0.425,34.9,33.3,43.0,39.0,"H4 buyuk 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",5.9,True
+H4,4,C,1,False,1,159,34.0,0.436,33.3,34.5,72.0,87.0,"H4 normal 'guclu dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",5.8,True
+H1,2,L,1,False,1,183,33.9,0.433,25.9,40.8,85.0,98.0,"H1 normal 'doji/kararsiz' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",5.7,False
+H4,4,O,1,False,1,346,33.8,0.427,31.0,36.1,155.0,191.0,"H4 normal 'guclu dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",5.6,True
+H1,2,L,0,False,1,276,33.7,0.419,31.8,35.4,129.0,147.0,"H1 kucuk 'doji/kararsiz' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",5.5,True
+H4,6,H,0,False,1,214,33.6,0.432,32.0,36.0,125.0,89.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",5.4,True
+H4,4,L,0,False,1,75,33.3,0.417,25.0,42.9,40.0,35.0,"H4 kucuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",5.1,False
+H4,0,H,2,False,1,117,33.3,0.427,34.0,32.8,50.0,67.0,"H4 buyuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",5.1,True
+H1,2,H,0,False,1,423,33.1,0.417,35.9,30.7,192.0,231.0,"H1 kucuk 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",4.9,True
+H1,5,L,0,False,1,332,33.1,0.437,29.9,36.3,164.0,168.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",4.9,True
+D1,0,O,1,False,-1,88,33.0,0.421,37.5,27.5,48.0,40.0,"D1 normal 'guclu yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",4.8,False
+H1,1,L,1,False,1,294,33.0,0.429,28.4,37.3,141.0,153.0,"H1 normal 'yukselen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",4.8,True
+H1,2,C,0,False,1,368,32.9,0.405,33.9,32.0,174.0,194.0,"H1 kucuk 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.7,True
+H1,2,O,0,False,1,384,32.8,0.403,33.3,32.4,180.0,204.0,"H1 kucuk 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.6,True
+H1,4,C,1,False,1,626,32.7,0.416,27.8,36.8,284.0,342.0,"H1 normal 'guclu dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.5,False
+H4,3,O,0,False,1,251,32.7,0.41,28.9,36.6,128.0,123.0,"H4 kucuk 'dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.5,True
+H1,2,C,2,False,1,104,32.7,0.44,33.3,32.0,54.0,50.0,"H1 buyuk 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.5,True
+H1,4,H,1,False,1,1031,32.7,0.425,31.6,33.7,488.0,543.0,"H1 normal 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",4.5,True
+H4,4,O,2,False,1,263,32.7,0.448,31.0,35.2,155.0,108.0,"H4 buyuk 'guclu dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.5,True
+H4,6,C,0,False,1,147,32.7,0.435,27.8,40.4,90.0,57.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.5,False
+H4,0,C,1,False,-1,175,32.6,0.469,40.6,22.8,96.0,79.0,"H4 normal 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",4.4,False
+H4,1,C,0,False,1,178,32.6,0.411,33.0,32.1,94.0,84.0,"H4 kucuk 'yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.4,True
+H1,4,O,1,False,1,1080,32.6,0.429,30.9,34.1,511.0,569.0,"H1 normal 'guclu dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.4,True
+H4,4,L,2,False,1,77,32.5,0.358,36.4,27.3,44.0,33.0,"H4 buyuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",4.3,False
+H4,1,C,1,False,1,203,32.5,0.431,23.5,41.6,102.0,101.0,"H4 normal 'yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.3,False
+H1,6,C,2,False,-1,160,32.5,0.452,31.8,33.3,85.0,75.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",4.3,True
+H1,5,O,0,False,1,539,32.3,0.406,31.4,33.2,271.0,268.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",4.1,True
+H1,1,H,1,True,1,193,32.1,0.432,32.6,31.6,95.0,98.0,"H1 normal 'yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",3.9,True
+H4,6,L,1,False,1,81,32.1,0.431,24.4,40.0,41.0,40.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.9,False
+H1,6,O,1,False,1,473,32.1,0.421,32.5,31.8,209.0,264.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.9,True
+H1,3,O,1,False,1,1021,32.1,0.412,29.7,34.0,438.0,583.0,"H1 normal 'dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.9,True
+H4,6,H,1,False,1,175,32.0,0.425,25.9,37.2,81.0,94.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.8,False
+H1,0,O,1,False,1,282,31.9,0.424,24.4,38.8,135.0,147.0,"H1 normal 'guclu yukselen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.7,False
+H1,3,C,0,False,1,643,31.9,0.413,27.3,36.9,337.0,306.0,"H1 kucuk 'dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.7,False
+H1,4,C,0,False,1,454,31.9,0.413,28.1,37.4,267.0,187.0,"H1 kucuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.7,False
+H4,3,O,1,False,-1,66,31.8,0.456,38.7,25.7,31.0,35.0,"H4 normal 'dusen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",3.6,False
+H1,2,O,1,False,1,314,31.8,0.427,25.7,36.5,136.0,178.0,"H1 normal 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.6,False
+H1,4,L,2,False,1,344,31.7,0.404,30.8,32.7,182.0,162.0,"H1 buyuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.5,True
+H1,0,L,0,False,1,293,31.7,0.412,28.0,36.4,164.0,129.0,"H1 kucuk 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.5,False
+H1,1,O,1,False,1,459,31.6,0.415,29.5,33.5,217.0,242.0,"H1 normal 'yukselen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.4,True
+H1,1,C,1,False,1,697,31.6,0.414,27.1,35.6,332.0,365.0,"H1 normal 'yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.4,False
+H4,0,H,1,False,-1,133,31.6,0.442,37.8,23.7,74.0,59.0,"H4 normal 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",3.4,False
+H1,3,L,0,False,1,550,31.6,0.407,27.1,36.7,291.0,259.0,"H1 kucuk 'dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.4,False
+H1,3,H,1,False,1,973,31.6,0.414,29.5,33.0,407.0,566.0,"H1 normal 'dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.4,True
+H1,6,L,1,False,1,387,31.5,0.426,30.5,32.4,177.0,210.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.3,True
+H4,2,O,1,False,-1,92,31.5,0.43,45.8,15.9,48.0,44.0,"H4 normal 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",3.3,False
+H1,5,C,0,False,1,539,31.4,0.397,29.8,33.0,272.0,267.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.2,True
+H1,1,L,2,True,-1,153,31.4,0.42,35.3,26.5,85.0,68.0,"H1 buyuk 'yukselen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",3.2,False
+H4,5,H,0,False,1,147,31.3,0.384,20.3,42.5,74.0,73.0,"H4 kucuk 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.1,False
+H4,1,H,1,True,1,67,31.3,0.477,34.3,28.1,35.0,32.0,"H4 normal 'yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",3.1,False
+H4,4,H,1,False,1,323,31.3,0.414,28.4,33.7,148.0,175.0,"H4 normal 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.1,True
+H1,0,C,0,False,1,503,31.2,0.406,30.7,31.9,277.0,226.0,"H1 kucuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.0,True
+H1,5,H,0,False,1,581,31.2,0.388,29.8,32.5,292.0,289.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.0,True
+H1,1,H,2,False,1,295,31.2,0.405,29.3,33.1,147.0,148.0,"H1 buyuk 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",3.0,True
+D1,3,O,1,False,1,112,31.2,0.421,35.0,26.9,60.0,52.0,"D1 normal 'dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",3.0,False
+H4,5,L,1,False,-1,173,31.2,0.442,38.8,23.9,85.0,88.0,"H4 normal 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",3.0,False
+H1,3,H,2,False,-1,61,31.1,0.419,38.7,23.3,31.0,30.0,"H1 buyuk 'dusen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",2.9,False
+H4,3,H,0,False,1,270,31.1,0.401,31.2,31.0,141.0,129.0,"H4 kucuk 'dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",2.9,True
+H4,6,C,1,False,1,135,31.1,0.405,32.3,30.0,65.0,70.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.9,True
+H1,0,C,2,False,1,435,31.0,0.395,30.0,32.1,220.0,215.0,"H1 buyuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.8,True
+H1,0,H,1,True,1,116,31.0,0.425,24.5,36.5,53.0,63.0,"H1 normal 'guclu yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",2.8,False
+H1,3,H,2,True,1,158,31.0,0.435,27.6,34.1,76.0,82.0,"H1 buyuk 'dusen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",2.8,False
+H1,2,C,2,False,-1,87,31.0,0.465,33.3,27.3,54.0,33.0,"H1 buyuk 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",2.8,False
+H1,3,H,1,True,1,200,31.0,0.409,30.8,31.2,91.0,109.0,"H1 normal 'dusen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",2.8,True
+H4,2,O,0,False,1,94,30.9,0.417,32.6,29.2,46.0,48.0,"H4 kucuk 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.7,True
+H4,4,H,2,False,1,208,30.8,0.4,28.6,33.7,119.0,89.0,"H4 buyuk 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",2.6,True
+H1,1,H,1,False,1,686,30.8,0.4,25.9,35.1,324.0,362.0,"H1 normal 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",2.6,False
+H1,6,C,0,False,1,549,30.8,0.425,29.5,32.1,278.0,271.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.6,True
+H1,4,C,2,False,1,421,30.6,0.379,30.5,30.8,223.0,198.0,"H1 buyuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.4,True
+H1,3,H,2,False,1,487,30.6,0.399,29.1,32.0,234.0,253.0,"H1 buyuk 'dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",2.4,True
+H1,6,L,0,False,1,491,30.5,0.427,29.0,32.2,252.0,239.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",2.3,True
+H1,0,H,2,False,1,364,30.5,0.401,32.6,28.3,184.0,180.0,"H1 buyuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",2.3,True
+H4,5,O,0,False,1,125,30.4,0.386,17.9,44.8,67.0,58.0,"H4 kucuk 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.2,False
+H4,3,H,0,False,-1,79,30.4,0.416,32.5,28.2,40.0,39.0,"H4 kucuk 'dusen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",2.2,True
+H1,3,L,0,True,-1,109,30.3,0.441,33.3,27.3,54.0,55.0,"H1 kucuk 'dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",2.1,False
+H1,3,L,1,False,1,521,30.3,0.401,26.8,32.9,220.0,301.0,"H1 normal 'dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",2.1,False
+H4,3,C,1,False,1,198,30.3,0.386,22.9,35.7,83.0,115.0,"H4 normal 'dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.1,False
+H1,0,O,0,False,1,323,30.3,0.395,26.2,35.7,183.0,140.0,"H1 kucuk 'guclu yukselen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.1,False
+H4,0,C,0,False,1,122,30.3,0.418,26.1,35.8,69.0,53.0,"H4 kucuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.1,False
+H1,4,L,2,True,-1,172,30.2,0.386,31.3,28.8,99.0,73.0,"H1 buyuk 'guclu dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",2.0,True
+H1,3,O,0,False,1,754,30.2,0.392,28.6,32.0,395.0,359.0,"H1 kucuk 'dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",2.0,True
+H4,5,C,0,False,1,123,30.1,0.391,19.4,41.0,62.0,61.0,"H4 kucuk 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.9,False
+H1,4,L,0,False,1,415,30.1,0.398,27.8,33.5,245.0,170.0,"H1 kucuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",1.9,False
+H4,4,C,0,False,1,93,30.1,0.416,27.1,33.3,48.0,45.0,"H4 kucuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.9,False
+H1,6,H,2,False,1,140,30.0,0.438,27.0,33.3,74.0,66.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",1.8,False
+H1,0,H,1,False,1,616,29.9,0.406,25.7,34.1,311.0,305.0,"H1 normal 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",1.7,False
+H4,1,H,1,False,1,211,29.9,0.391,18.6,40.4,102.0,109.0,"H4 normal 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",1.7,False
+H4,3,C,0,False,1,177,29.9,0.388,26.7,33.3,90.0,87.0,"H4 kucuk 'dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.7,False
+H1,3,O,2,False,1,572,29.9,0.4,30.6,29.3,268.0,304.0,"H1 buyuk 'dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.7,True
+H1,6,O,0,False,1,546,29.9,0.407,29.5,30.3,275.0,271.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.7,True
+H1,1,O,2,False,1,124,29.8,0.366,28.1,31.3,57.0,67.0,"H1 buyuk 'yukselen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.6,False
+H4,0,H,0,False,1,124,29.8,0.42,23.9,37.7,71.0,53.0,"H4 kucuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",1.6,False
+H1,1,C,2,False,1,302,29.8,0.409,29.1,30.5,151.0,151.0,"H1 buyuk 'yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.6,True
+H1,4,H,2,True,1,128,29.7,0.381,25.6,36.0,78.0,50.0,"H1 buyuk 'guclu dusen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",1.5,False
+H1,6,C,1,False,1,494,29.6,0.404,30.6,28.7,219.0,275.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.4,True
+H4,3,H,1,False,1,334,29.6,0.392,23.9,33.7,138.0,196.0,"H4 normal 'dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",1.4,False
+H1,5,C,1,False,1,479,29.6,0.392,28.9,30.3,218.0,261.0,"H1 normal 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.4,True
+H1,6,H,1,False,1,540,29.6,0.392,28.2,30.8,248.0,292.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",1.4,True
+H4,5,H,1,False,-1,88,29.5,0.398,23.3,35.6,43.0,45.0,"H4 normal 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",1.3,False
+H1,3,C,1,False,1,722,29.5,0.392,27.6,30.9,304.0,418.0,"H1 normal 'dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.3,False
+H4,0,L,2,False,-1,217,29.5,0.414,35.2,24.1,105.0,112.0,"H4 buyuk 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",1.3,False
+H4,3,L,0,False,-1,208,29.3,0.447,31.0,27.4,113.0,95.0,"H4 kucuk 'dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",1.1,False
+H1,1,C,0,False,1,717,29.3,0.383,27.4,31.2,358.0,359.0,"H1 kucuk 'yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.1,False
+H4,6,O,0,False,1,140,29.3,0.409,22.0,39.7,82.0,58.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.1,False
+H4,3,C,0,False,-1,191,29.3,0.431,29.0,29.7,100.0,91.0,"H4 kucuk 'dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",1.1,True
+H1,1,O,0,False,1,580,29.3,0.387,27.1,31.5,288.0,292.0,"H1 kucuk 'yukselen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",1.1,False
+H1,2,L,0,False,-1,425,29.2,0.43,31.8,26.5,214.0,211.0,"H1 kucuk 'doji/kararsiz' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",1.0,False
+H4,3,O,1,False,1,354,29.1,0.417,26.6,31.0,154.0,200.0,"H4 normal 'dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",0.9,False
+H1,6,H,2,True,1,182,29.1,0.358,23.8,33.7,84.0,98.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",0.9,False
+H4,3,L,0,False,1,134,29.1,0.373,22.1,36.4,68.0,66.0,"H4 kucuk 'dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",0.9,False
+H1,2,H,1,True,1,79,29.1,0.389,21.9,34.0,32.0,47.0,"H1 normal 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",0.9,False
+H4,2,C,0,False,1,93,29.0,0.392,31.0,27.5,42.0,51.0,"H4 kucuk 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",0.8,False
+H1,0,C,1,False,1,655,29.0,0.394,25.8,32.2,329.0,326.0,"H1 normal 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",0.8,False
+H4,0,C,2,False,1,124,29.0,0.403,32.8,25.4,61.0,63.0,"H4 buyuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",0.8,False
+H1,4,O,2,False,1,931,29.0,0.381,27.1,31.2,501.0,430.0,"H1 buyuk 'guclu dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",0.8,False
+H1,3,H,0,False,1,772,29.0,0.383,26.8,31.4,403.0,369.0,"H1 kucuk 'dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",0.8,False
+H1,1,L,2,False,-1,474,28.9,0.433,30.3,27.4,244.0,230.0,"H1 buyuk 'yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",0.7,False
+H1,6,L,1,False,-1,590,28.8,0.415,29.4,28.3,279.0,311.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",0.6,True
+H1,2,O,1,False,-1,338,28.7,0.403,34.6,23.3,162.0,176.0,"H1 normal 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",0.5,False
+H1,6,C,2,False,1,160,28.7,0.404,29.5,28.0,78.0,82.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",0.5,False
+H1,2,C,1,False,1,304,28.6,0.408,25.4,31.2,134.0,170.0,"H1 normal 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",0.4,False
+H1,4,H,0,False,1,590,28.6,0.38,27.2,30.5,324.0,266.0,"H1 kucuk 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",0.4,False
+H1,6,H,0,True,1,192,28.6,0.359,30.5,26.8,95.0,97.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",0.4,False
+H1,5,L,2,False,-1,126,28.6,0.397,28.9,28.0,76.0,50.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",0.4,False
+H1,0,H,2,False,-1,364,28.6,0.382,32.0,25.1,181.0,183.0,"H1 buyuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",0.4,False
+H1,5,O,1,False,-1,485,28.5,0.368,30.0,27.1,230.0,255.0,"H1 normal 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",0.3,False
+H4,1,H,0,False,-1,123,28.5,0.382,28.1,28.8,64.0,59.0,"H4 kucuk 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",0.3,False
+H1,2,O,0,False,-1,422,28.4,0.387,30.8,26.0,214.0,208.0,"H1 kucuk 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",0.2,False
+H1,2,L,1,False,-1,378,28.3,0.42,29.4,27.4,177.0,201.0,"H1 normal 'doji/kararsiz' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",0.1,False
+H1,4,C,1,False,-1,685,28.3,0.405,32.3,24.3,344.0,341.0,"H1 normal 'guclu dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",0.1,False
+H4,6,O,1,False,-1,138,28.3,0.403,35.4,21.9,65.0,73.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",0.1,False
+H4,4,L,2,False,-1,127,28.3,0.393,26.3,31.4,76.0,51.0,"H4 buyuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",0.1,False
+H1,6,H,0,False,1,555,28.3,0.395,28.7,27.9,275.0,280.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",0.1,False
+H1,2,C,1,False,-1,344,28.2,0.393,34.6,22.5,162.0,182.0,"H1 normal 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",0.0,False
+H1,2,H,1,False,-1,209,28.2,0.399,31.8,24.2,110.0,99.0,"H1 normal 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",0.0,False
+H4,6,O,1,False,1,139,28.1,0.376,26.2,29.7,65.0,74.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.1,False
+H4,4,L,0,False,-1,121,28.1,0.377,25.4,32.0,71.0,50.0,"H4 kucuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-0.1,False
+H1,1,H,0,False,1,680,28.1,0.375,28.0,28.2,339.0,341.0,"H1 kucuk 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.1,False
+H4,1,O,2,False,-1,160,28.1,0.431,30.9,25.3,81.0,79.0,"H4 buyuk 'yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.1,False
+H1,6,H,1,True,1,295,28.1,0.395,27.2,28.8,125.0,170.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-0.1,False
+H1,5,L,2,True,-1,175,28.0,0.434,22.4,33.3,85.0,90.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-0.2,False
+H1,1,O,2,False,-1,552,27.9,0.424,30.9,24.2,304.0,248.0,"H1 buyuk 'yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.3,False
+H1,2,H,1,False,1,366,27.9,0.387,22.6,31.9,159.0,207.0,"H1 normal 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.3,False
+H1,3,C,2,False,1,341,27.9,0.345,30.3,25.9,152.0,189.0,"H1 buyuk 'dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.3,False
+H1,1,L,0,False,-1,782,27.9,0.42,29.4,26.2,412.0,370.0,"H1 kucuk 'yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-0.3,False
+H4,0,O,2,False,-1,258,27.9,0.423,31.9,23.6,135.0,123.0,"H4 buyuk 'guclu yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.3,False
+H1,4,H,2,False,1,817,27.7,0.37,25.8,29.7,430.0,387.0,"H1 buyuk 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.5,False
+H1,4,H,1,True,1,101,27.7,0.362,32.6,23.6,46.0,55.0,"H1 normal 'guclu dusen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-0.5,False
+H4,2,H,0,False,1,130,27.7,0.371,28.6,26.9,63.0,67.0,"H4 kucuk 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.5,False
+H4,4,C,2,False,-1,145,27.6,0.406,31.0,23.0,84.0,61.0,"H4 buyuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.6,False
+H1,3,L,1,True,-1,196,27.6,0.431,32.9,23.9,79.0,117.0,"H1 normal 'dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-0.6,False
+H1,4,O,0,False,1,602,27.6,0.375,25.1,30.8,339.0,263.0,"H1 kucuk 'guclu dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.6,False
+H1,2,C,0,False,-1,432,27.5,0.384,29.1,25.8,223.0,209.0,"H1 kucuk 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.7,False
+H4,1,C,0,False,-1,167,27.5,0.417,30.8,23.7,91.0,76.0,"H4 kucuk 'yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.7,False
+H4,2,C,1,False,-1,91,27.5,0.403,40.4,13.6,47.0,44.0,"H4 normal 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.7,False
+H4,5,C,1,False,-1,131,27.5,0.374,28.6,26.5,63.0,68.0,"H4 normal 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.7,False
+D1,4,O,1,False,1,80,27.5,0.357,18.4,35.7,38.0,42.0,"D1 normal 'guclu dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.7,False
+H1,0,C,2,False,-1,469,27.5,0.402,31.4,23.6,236.0,233.0,"H1 buyuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.7,False
+H1,6,O,2,False,-1,179,27.4,0.424,28.6,26.1,91.0,88.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.8,False
+H1,5,O,1,False,1,486,27.4,0.379,26.8,27.8,220.0,266.0,"H1 normal 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.8,False
+H1,3,C,0,False,-1,680,27.4,0.402,29.6,25.1,341.0,339.0,"H1 kucuk 'dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.8,False
+H1,1,L,0,False,1,482,27.4,0.373,24.1,30.6,237.0,245.0,"H1 kucuk 'yukselen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.8,False
+H1,1,O,0,False,-1,786,27.4,0.418,28.8,25.6,423.0,363.0,"H1 kucuk 'yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-0.8,False
+H4,4,H,0,False,1,172,27.3,0.386,28.7,25.6,94.0,78.0,"H4 kucuk 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-0.9,False
+H1,4,L,1,False,-1,619,27.3,0.388,33.2,21.6,304.0,315.0,"H1 normal 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-0.9,False
+H1,6,O,2,False,1,151,27.2,0.344,32.5,21.6,77.0,74.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-1.0,False
+H4,3,H,2,False,1,136,27.2,0.358,27.5,26.9,69.0,67.0,"H4 buyuk 'dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-1.0,False
+H1,5,L,1,True,-1,306,27.1,0.415,25.0,28.7,132.0,174.0,"H1 normal 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-1.1,False
+H1,0,H,1,False,-1,524,27.1,0.376,29.6,24.3,277.0,247.0,"H1 normal 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-1.1,False
+H1,1,C,0,False,-1,653,27.1,0.387,29.2,24.6,356.0,297.0,"H1 kucuk 'yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-1.1,False
+D1,1,H,1,False,1,70,27.1,0.389,30.0,23.3,40.0,30.0,"D1 normal 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-1.1,False
+H4,2,C,1,False,1,89,27.0,0.394,21.4,31.9,42.0,47.0,"H4 normal 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-1.2,False
+H1,1,L,1,False,-1,974,27.0,0.392,30.9,23.5,459.0,515.0,"H1 normal 'yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.2,False
+H1,0,C,1,False,-1,625,27.0,0.367,29.0,24.8,331.0,294.0,"H1 normal 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-1.2,False
+H4,1,H,0,False,1,208,26.9,0.372,28.7,24.7,115.0,93.0,"H4 kucuk 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-1.3,False
+H1,0,L,0,False,-1,646,26.9,0.394,31.4,21.1,366.0,280.0,"H1 kucuk 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.3,False
+D1,1,O,1,False,-1,82,26.8,0.407,22.7,31.6,44.0,38.0,"D1 normal 'yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-1.4,False
+H1,4,H,0,False,-1,266,26.7,0.37,31.0,20.7,155.0,111.0,"H1 kucuk 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-1.5,False
+H1,6,L,2,False,-1,217,26.7,0.418,29.6,24.4,98.0,119.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.5,False
+H4,1,L,1,True,-1,60,26.7,0.407,29.6,24.2,27.0,33.0,"H4 normal 'yukselen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-1.5,False
+H1,1,H,2,True,1,172,26.7,0.402,22.0,32.1,91.0,81.0,"H1 buyuk 'yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-1.5,False
+H4,0,L,0,False,-1,180,26.7,0.418,25.0,28.9,104.0,76.0,"H4 kucuk 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.5,False
+H4,1,C,2,False,-1,79,26.6,0.415,26.1,27.3,46.0,33.0,"H4 buyuk 'yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-1.6,False
+H1,0,L,1,False,-1,1021,26.6,0.392,27.2,26.0,514.0,507.0,"H1 normal 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.6,False
+H1,0,O,1,False,-1,1057,26.5,0.388,27.6,25.3,539.0,518.0,"H1 normal 'guclu yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-1.7,False
+H4,0,H,2,False,-1,68,26.5,0.425,30.8,20.7,39.0,29.0,"H4 buyuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-1.7,False
+H4,2,L,1,False,-1,136,26.5,0.359,41.5,12.7,65.0,71.0,"H4 normal 'doji/kararsiz' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.7,False
+H4,1,L,0,False,-1,277,26.4,0.439,30.2,21.9,149.0,128.0,"H4 kucuk 'yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.8,False
+H4,1,O,0,False,-1,250,26.4,0.432,32.1,19.5,137.0,113.0,"H4 kucuk 'yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-1.8,False
+H1,3,L,0,False,-1,650,26.3,0.395,28.7,23.9,328.0,322.0,"H1 kucuk 'dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-1.9,False
+H1,6,C,1,False,-1,509,26.3,0.387,30.4,22.4,250.0,259.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-1.9,False
+H1,3,L,2,False,1,213,26.3,0.335,32.7,20.9,98.0,115.0,"H1 buyuk 'dusen' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",-1.9,False
+H1,4,C,2,False,-1,466,26.2,0.383,28.1,23.8,260.0,206.0,"H1 buyuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.0,False
+H4,1,H,1,False,-1,122,26.2,0.361,26.7,25.8,60.0,62.0,"H4 normal 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-2.0,False
+H4,0,H,2,True,1,65,26.2,0.366,30.8,19.2,39.0,26.0,"H4 buyuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-2.0,False
+H1,0,L,2,False,-1,846,26.2,0.398,26.9,25.5,431.0,415.0,"H1 buyuk 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.0,False
+H1,0,O,0,False,-1,667,26.2,0.383,30.0,21.4,377.0,290.0,"H1 kucuk 'guclu yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.0,False
+H4,4,O,0,False,1,168,26.2,0.365,25.8,26.6,89.0,79.0,"H4 kucuk 'guclu dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-2.0,False
+H4,5,C,0,False,-1,122,26.2,0.36,27.1,25.0,70.0,52.0,"H4 kucuk 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.0,False
+H1,5,C,1,False,-1,480,26.2,0.374,27.6,25.0,228.0,252.0,"H1 normal 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.0,False
+H4,0,L,1,False,-1,359,26.2,0.419,27.2,25.0,195.0,164.0,"H4 normal 'guclu yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.0,False
+H4,4,C,0,False,-1,111,26.1,0.38,25.0,28.2,72.0,39.0,"H4 kucuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.1,False
+H1,2,H,0,False,-1,322,26.1,0.373,27.8,24.2,169.0,153.0,"H1 kucuk 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-2.1,False
+H4,1,C,2,False,1,77,26.0,0.346,20.5,31.6,39.0,38.0,"H4 buyuk 'yukselen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-2.2,False
+H1,2,H,2,False,1,123,26.0,0.384,21.7,31.5,69.0,54.0,"H1 buyuk 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-2.2,False
+H4,1,C,1,False,-1,192,26.0,0.406,27.7,24.5,94.0,98.0,"H4 normal 'yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.2,False
+H1,4,O,0,False,-1,294,25.9,0.369,29.9,20.5,167.0,127.0,"H1 kucuk 'guclu dusen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.3,False
+D1,3,H,1,False,1,93,25.8,0.399,31.1,20.8,45.0,48.0,"D1 normal 'dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-2.4,False
+H1,6,O,1,False,-1,532,25.8,0.39,28.2,23.6,252.0,280.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.4,False
+H4,6,L,1,False,-1,187,25.7,0.405,34.1,19.0,82.0,105.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H4,5,L,0,False,-1,175,25.7,0.398,28.1,22.8,96.0,79.0,"H4 kucuk 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H4,0,O,1,False,-1,393,25.7,0.412,24.5,27.0,208.0,185.0,"H4 normal 'guclu yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H1,5,L,0,False,-1,591,25.7,0.391,27.1,24.1,317.0,274.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H1,1,H,0,False,-1,561,25.7,0.366,27.2,23.9,302.0,259.0,"H1 kucuk 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H1,0,O,2,False,-1,938,25.7,0.39,27.4,23.9,474.0,464.0,"H1 buyuk 'guclu yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H1,0,L,2,True,-1,113,25.7,0.343,34.0,18.3,53.0,60.0,"H1 buyuk 'guclu yukselen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-2.5,False
+H1,0,C,0,False,-1,487,25.7,0.385,29.3,20.8,280.0,207.0,"H1 kucuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H1,1,C,2,False,-1,307,25.7,0.363,25.3,26.3,174.0,133.0,"H1 buyuk 'yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.5,False
+H1,3,L,1,False,-1,677,25.6,0.39,26.8,24.5,313.0,364.0,"H1 normal 'dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.6,False
+H1,5,H,1,False,-1,379,25.6,0.362,26.5,24.7,181.0,198.0,"H1 normal 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-2.6,False
+H4,2,L,0,False,-1,149,25.5,0.367,27.5,23.8,69.0,80.0,"H4 kucuk 'doji/kararsiz' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.7,False
+H4,6,L,0,False,1,110,25.5,0.388,17.6,38.1,68.0,42.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",-2.7,False
+H4,5,H,0,False,-1,98,25.5,0.342,25.0,26.2,56.0,42.0,"H4 kucuk 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-2.7,False
+H1,3,O,1,False,-1,439,25.5,0.363,29.7,21.7,209.0,230.0,"H1 normal 'dusen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.7,False
+H1,0,H,0,True,1,63,25.4,0.367,23.1,29.2,39.0,24.0,"H1 kucuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-2.8,False
+H4,3,O,0,False,-1,122,25.4,0.38,22.7,28.6,66.0,56.0,"H4 kucuk 'dusen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.8,False
+H1,5,L,0,True,-1,169,25.4,0.409,26.8,24.1,82.0,87.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-2.8,False
+H1,5,L,1,False,-1,502,25.3,0.369,26.1,24.5,253.0,249.0,"H1 normal 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-2.9,False
+H1,1,O,1,False,-1,995,25.3,0.382,29.0,21.8,482.0,513.0,"H1 normal 'yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-2.9,False
+H4,0,H,0,False,-1,91,25.3,0.4,25.5,25.0,55.0,36.0,"H4 kucuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-2.9,False
+H1,3,L,2,True,-1,159,25.2,0.396,28.0,22.1,82.0,77.0,"H1 buyuk 'dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-3.0,False
+H1,0,H,0,False,-1,443,25.1,0.373,27.8,21.5,252.0,191.0,"H1 kucuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-3.1,False
+H1,4,L,2,False,-1,400,25.0,0.364,27.4,22.2,215.0,185.0,"H1 buyuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-3.2,False
+H1,5,H,0,False,-1,517,25.0,0.371,26.8,22.8,276.0,241.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-3.2,False
+H1,0,L,1,True,-1,100,25.0,0.346,29.1,20.0,55.0,45.0,"H1 normal 'guclu yukselen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-3.2,False
+H4,0,O,0,False,-1,177,24.9,0.402,22.5,28.0,102.0,75.0,"H4 kucuk 'guclu yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-3.3,False
+H4,3,O,2,False,1,173,24.9,0.353,25.0,24.7,96.0,77.0,"H4 buyuk 'dusen' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-3.3,False
+H4,2,O,0,False,-1,113,24.8,0.352,30.0,18.9,60.0,53.0,"H4 kucuk 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-3.4,False
+H1,4,L,0,False,-1,415,24.8,0.392,28.5,20.0,235.0,180.0,"H1 kucuk 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-3.4,False
+H1,3,O,2,False,-1,133,24.8,0.333,32.1,14.5,78.0,55.0,"H1 buyuk 'dusen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-3.4,False
+H1,4,C,0,False,-1,431,24.8,0.394,28.5,20.3,239.0,192.0,"H1 kucuk 'guclu dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-3.4,False
+H1,4,L,1,True,-1,149,24.8,0.389,22.2,27.9,81.0,68.0,"H1 normal 'guclu dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-3.4,False
+H1,1,H,1,False,-1,511,24.7,0.367,31.5,18.1,251.0,260.0,"H1 normal 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-3.5,False
+H1,5,O,0,False,-1,584,24.7,0.371,28.3,20.5,311.0,273.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-3.5,False
+H4,2,H,0,False,-1,73,24.7,0.353,30.8,17.6,39.0,34.0,"H4 kucuk 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-3.5,False
+H1,5,H,1,False,1,550,24.7,0.348,23.4,25.8,252.0,298.0,"H1 normal 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-3.5,False
+H4,3,L,1,True,-1,77,24.7,0.469,22.9,26.2,35.0,42.0,"H4 normal 'dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-3.5,False
+H4,5,C,1,False,1,123,24.4,0.364,25.4,23.3,63.0,60.0,"H4 normal 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-3.8,False
+H1,1,L,0,True,-1,107,24.3,0.394,21.0,28.9,62.0,45.0,"H1 kucuk 'yukselen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-3.9,False
+H1,2,L,1,True,-1,107,24.3,0.403,37.0,14.8,46.0,61.0,"H1 normal 'doji/kararsiz' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-3.9,False
+H1,3,O,0,False,-1,577,24.3,0.368,25.3,23.3,289.0,288.0,"H1 kucuk 'dusen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-3.9,False
+H4,6,L,0,False,-1,189,24.3,0.372,29.2,17.1,113.0,76.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-3.9,False
+H4,6,C,0,False,-1,152,24.3,0.361,30.0,16.1,90.0,62.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-3.9,False
+H4,1,L,1,False,-1,341,24.3,0.377,25.4,23.2,173.0,168.0,"H4 normal 'yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-3.9,False
+H4,1,O,1,False,-1,356,24.2,0.389,30.8,17.9,172.0,184.0,"H4 normal 'yukselen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.0,False
+H1,1,C,1,False,-1,699,24.2,0.379,29.0,19.7,338.0,361.0,"H1 normal 'yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.0,False
+H1,0,H,2,True,1,170,24.1,0.333,18.6,29.8,86.0,84.0,"H1 buyuk 'guclu yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-4.1,False
+H4,5,O,0,False,-1,116,24.1,0.366,26.2,21.6,65.0,51.0,"H4 kucuk 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.1,False
+H4,6,H,1,True,1,96,24.0,0.391,27.3,21.2,44.0,52.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-4.2,False
+H1,6,H,0,False,-1,384,24.0,0.338,27.3,19.5,220.0,164.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-4.2,False
+H1,6,L,2,False,1,96,24.0,0.345,21.6,26.7,51.0,45.0,"H1 buyuk 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat ALTTAN geldiginde (direnc)",-4.2,False
+H1,5,H,2,False,1,179,24.0,0.373,25.0,22.9,96.0,83.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-4.2,False
+H1,2,O,2,False,-1,96,24.0,0.383,26.3,20.5,57.0,39.0,"H1 buyuk 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.2,False
+H1,6,O,0,False,-1,603,23.9,0.347,25.8,21.7,322.0,281.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.3,False
+H4,3,L,1,False,-1,223,23.8,0.36,21.6,25.4,97.0,126.0,"H4 normal 'dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-4.4,False
+H1,3,C,1,False,-1,693,23.7,0.362,26.8,21.1,313.0,380.0,"H1 normal 'dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.5,False
+H1,6,L,0,False,-1,628,23.7,0.351,25.8,21.5,326.0,302.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-4.5,False
+H1,1,L,1,True,-1,190,23.7,0.348,28.6,19.2,91.0,99.0,"H1 normal 'yukselen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-4.5,False
+H1,1,H,2,False,-1,173,23.7,0.391,22.3,25.3,94.0,79.0,"H1 buyuk 'yukselen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-4.5,False
+D1,4,H,1,False,1,72,23.6,0.347,14.3,32.4,35.0,37.0,"D1 normal 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-4.6,False
+H1,6,C,0,False,-1,594,23.6,0.341,24.6,22.4,313.0,281.0,"H1 kucuk 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.6,False
+H1,5,C,2,False,1,140,23.6,0.365,26.3,20.3,76.0,64.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-4.6,False
+H4,5,H,1,False,1,165,23.6,0.337,22.6,24.7,84.0,81.0,"H4 normal 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-4.6,False
+H1,3,C,2,False,-1,308,23.4,0.362,31.3,14.1,166.0,142.0,"H1 buyuk 'dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.8,False
+H1,3,H,0,False,-1,459,23.3,0.35,24.0,22.6,233.0,226.0,"H1 kucuk 'dusen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-4.9,False
+H4,0,C,0,False,-1,103,23.3,0.356,25.4,20.0,63.0,40.0,"H4 kucuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-4.9,False
+H4,1,H,2,True,1,60,23.3,0.3,20.8,25.0,24.0,36.0,"H4 buyuk 'yukselen' mumunun HIGH (tepe) seviyesine, swing tepesi, fiyat ALTTAN geldiginde (direnc)",-4.9,False
+H4,2,C,0,False,-1,117,23.1,0.354,26.2,19.2,65.0,52.0,"H4 kucuk 'doji/kararsiz' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-5.1,False
+D1,1,L,1,False,-1,61,23.0,0.347,22.6,23.3,31.0,30.0,"D1 normal 'yukselen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-5.2,False
+H1,5,C,0,False,-1,572,22.9,0.35,26.7,18.5,307.0,265.0,"H1 kucuk 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-5.3,False
+H4,3,C,2,False,-1,88,22.7,0.406,20.8,25.7,53.0,35.0,"H4 buyuk 'dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-5.5,False
+H4,6,O,0,False,-1,169,22.5,0.363,26.5,16.4,102.0,67.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-5.7,False
+H4,6,C,1,False,-1,142,22.5,0.36,32.4,13.5,68.0,74.0,"H4 normal 'ters cekic (uzun ust fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-5.7,False
+H4,5,O,1,False,1,134,22.4,0.325,18.5,26.1,65.0,69.0,"H4 normal 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-5.8,False
+H1,3,L,2,False,-1,303,22.4,0.337,30.7,14.0,153.0,150.0,"H1 buyuk 'dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-5.8,False
+H4,5,O,1,False,-1,139,22.3,0.332,22.5,22.1,71.0,68.0,"H4 normal 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-5.9,False
+H4,4,L,2,True,-1,63,22.2,0.362,22.6,21.9,31.0,32.0,"H4 buyuk 'guclu dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-6.0,False
+H1,3,H,1,False,-1,297,22.2,0.334,24.6,20.1,138.0,159.0,"H1 normal 'dusen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-6.0,False
+H4,2,H,1,False,1,149,22.1,0.34,12.9,30.4,70.0,79.0,"H4 normal 'doji/kararsiz' mumunun HIGH (tepe) seviyesine, fiyat ALTTAN geldiginde (direnc)",-6.1,False
+H1,5,O,2,False,1,151,21.9,0.353,20.5,23.8,88.0,63.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-6.3,False
+H1,4,O,1,False,-1,295,21.7,0.325,29.1,13.1,158.0,137.0,"H1 normal 'guclu dusen' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-6.5,False
+H4,5,L,1,True,-1,97,21.6,0.304,28.0,14.9,50.0,47.0,"H4 normal 'cekic (uzun alt fitil)' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-6.6,False
+H4,3,C,1,False,-1,192,21.4,0.347,22.0,20.9,82.0,110.0,"H4 normal 'dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-6.8,False
+H1,6,H,1,False,-1,192,21.4,0.327,25.0,17.4,100.0,92.0,"H1 normal 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-6.8,False
+H4,3,L,2,True,-1,67,20.9,0.322,23.7,17.2,38.0,29.0,"H4 buyuk 'dusen' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-7.3,False
+H4,4,C,1,False,-1,180,20.6,0.351,26.7,14.9,86.0,94.0,"H4 normal 'guclu dusen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-7.6,False
+H1,2,L,0,True,-1,78,20.5,0.322,21.1,20.0,38.0,40.0,"H1 kucuk 'doji/kararsiz' mumunun LOW (dip) seviyesine, swing dibi, fiyat USTTEN geldiginde (destek)",-7.7,False
+H1,5,C,2,False,-1,137,20.4,0.309,20.0,21.1,80.0,57.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-7.8,False
+H4,6,H,0,False,-1,69,20.3,0.295,23.8,14.8,42.0,27.0,"H4 kucuk 'ters cekic (uzun ust fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-7.9,False
+H4,4,L,1,False,-1,187,20.3,0.347,29.1,12.9,86.0,101.0,"H4 normal 'guclu dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-7.9,False
+H4,2,O,1,False,1,101,19.8,0.304,12.5,26.4,48.0,53.0,"H4 normal 'doji/kararsiz' mumunun ACILIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-8.4,False
+H1,4,H,1,False,-1,238,19.3,0.301,25.6,11.9,129.0,109.0,"H1 normal 'guclu dusen' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-8.9,False
+H4,0,C,2,False,-1,116,18.1,0.339,21.7,14.3,60.0,56.0,"H4 buyuk 'guclu yukselen' mumunun KAPANIS seviyesine, fiyat USTTEN geldiginde (destek)",-10.1,False
+H1,5,O,2,False,-1,141,17.7,0.299,15.6,20.3,77.0,64.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun ACILIS seviyesine, fiyat USTTEN geldiginde (destek)",-10.5,False
+D1,3,L,1,False,-1,81,14.8,0.29,19.5,10.0,41.0,40.0,"D1 normal 'dusen' mumunun LOW (dip) seviyesine, fiyat USTTEN geldiginde (destek)",-13.4,False
+H4,3,C,2,False,1,76,14.5,0.253,11.6,18.2,43.0,33.0,"H4 buyuk 'dusen' mumunun KAPANIS seviyesine, fiyat ALTTAN geldiginde (direnc)",-13.7,False
+H1,5,H,2,False,-1,99,14.1,0.247,14.5,13.5,62.0,37.0,"H1 buyuk 'cekic (uzun alt fitil)' mumunun HIGH (tepe) seviyesine, fiyat USTTEN geldiginde (destek)",-14.1,False

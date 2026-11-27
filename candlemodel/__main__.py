@@ -99,6 +99,29 @@ def cmd_reversals(a):
     print(f"\nKayit: {pre}_donusler.csv, {pre}_ozellikler.csv, {pre}_formasyon_<TF>.csv")
 
 
+def cmd_hypotheses(a):
+    import numpy as np
+    from .hypotheses import collect_touches, explain_reversals, hypotheses
+    from .reversals import analyze
+    pair = a.pair.upper()
+    os.makedirs("reports", exist_ok=True)
+    m1 = load_m1(pair)
+    t = collect_touches(m1, target_pct=a.threshold, break_pct=a.break_pct)
+    H, base = hypotheses(t, min_n=a.min_n)
+    r = np.corrcoef(H["A_2023_24_pct"], H["B_2025_26_pct"])[0, 1]
+    pre = f"reports/{pair}_{a.threshold:g}pct"
+    H.sort_values("basari_pct", ascending=False).to_csv(f"{pre}_hipotezler.csv", index=False)
+    ev, _ = analyze(m1, pair, a.threshold, baseline=False)
+    ex = explain_reversals(ev, t)
+    ex.to_csv(f"{pre}_donus_mum_sebepleri.csv", index=False)
+    rw = a.break_pct / (a.break_pct + a.threshold) * 100
+    print(f"{pair}: {len(t)} ilk temas. Basari = seviyeyi %{a.break_pct} kirmadan en az %{a.threshold} donus.")
+    print(f"Ortalama basari %{base:.1f} (rastgele fiyatta beklenen ~%{rw:.1f}). {len(H)} hipotez; "
+          f"2023-24 ile 2025-26 basari korelasyonu {r:+.2f} (gercek etki olsaydi belirgin pozitif olmaliydi).")
+    print(f"{len(ex)} buyuk donusun {int((ex['sebep_sayisi'] > 0).sum())} tanesinde donus fiyatinda taze bir mum seviyesi vardi.")
+    print(f"Kayit: {pre}_hipotezler.csv, {pre}_donus_mum_sebepleri.csv")
+
+
 def main():
     ap = argparse.ArgumentParser(prog="candlemodel", description="Sadece OHLC ile trend yonlu limit-emir modeli")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -121,8 +144,14 @@ def main():
     r = sub.add_parser("reversals", help="%X'lik donuslerin sebeplerini mumlarda arar")
     r.add_argument("--pair", default="EURUSD")
     r.add_argument("--threshold", type=float, default=0.5, help="donus buyuklugu (yuzde)")
+    hy = sub.add_parser("hypotheses", help="'su mumun su seviyesine temas edince dondu' hipotezlerini test eder")
+    hy.add_argument("--pair", default="EURUSD")
+    hy.add_argument("--threshold", type=float, default=0.5, help="en az donus (yuzde)")
+    hy.add_argument("--break-pct", dest="break_pct", type=float, default=0.2, help="seviye bu kadar kirilirsa basarisiz")
+    hy.add_argument("--min-n", dest="min_n", type=int, default=60)
     a = ap.parse_args()
-    {"backtest": cmd_backtest, "signal": cmd_signal, "reversals": cmd_reversals}[a.cmd](a)
+    {"backtest": cmd_backtest, "signal": cmd_signal, "reversals": cmd_reversals,
+     "hypotheses": cmd_hypotheses}[a.cmd](a)
 
 
 if __name__ == "__main__":
