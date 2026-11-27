@@ -42,7 +42,7 @@ def cmd_backtest(a):
             summary.append(dict(pair=pair, tf=tf, htf=htf or HTF_MAP[tf], **mt))
             print(f"{pair} {tf}/{htf or HTF_MAP[tf]}: {mt}")
         wf = pd.concat(allwf)
-        ex, curve = run_portfolio(wf, p.risk_pct)
+        ex, curve = run_portfolio(wf, p.risk_pct, max_open=p.max_open)
         mt = metrics(ex, curve)
         summary.append(dict(pair="PORTFOY", tf=tf, htf=htf or HTF_MAP[tf], **mt))
         print(f"PORTFOY {tf}: {mt}")

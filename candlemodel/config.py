@@ -19,6 +19,18 @@ PAIRS = {
     "EURUSD": PairSpec(pip=0.0001, spread_pips=0.6, comm_pips=0.6),
     "USDCAD": PairSpec(pip=0.0001, spread_pips=1.0, comm_pips=0.6),
     "CADJPY": PairSpec(pip=0.01,   spread_pips=1.5, comm_pips=0.6),
+    "GBPUSD": PairSpec(pip=0.0001, spread_pips=0.9, comm_pips=0.6),
+    "AUDUSD": PairSpec(pip=0.0001, spread_pips=0.8, comm_pips=0.6),
+    "NZDUSD": PairSpec(pip=0.0001, spread_pips=1.2, comm_pips=0.6),
+    "USDJPY": PairSpec(pip=0.01,   spread_pips=0.8, comm_pips=0.6),
+    "USDCHF": PairSpec(pip=0.0001, spread_pips=1.2, comm_pips=0.6),
+    "EURJPY": PairSpec(pip=0.01,   spread_pips=1.2, comm_pips=0.6),
+    "GBPJPY": PairSpec(pip=0.01,   spread_pips=2.0, comm_pips=0.6),
+    "EURGBP": PairSpec(pip=0.0001, spread_pips=1.0, comm_pips=0.6),
+    "AUDJPY": PairSpec(pip=0.01,   spread_pips=1.5, comm_pips=0.6),
+    "EURCAD": PairSpec(pip=0.0001, spread_pips=1.8, comm_pips=0.6),
+    "EURAUD": PairSpec(pip=0.0001, spread_pips=1.8, comm_pips=0.6),
+    "GBPCAD": PairSpec(pip=0.0001, spread_pips=2.5, comm_pips=0.6),
 }
 
 
@@ -48,3 +60,4 @@ class Params:
     use_pattern_filter: bool = False
     # --- risk ---
     risk_pct: float = 1.0         # her islemde hesabin %'si
+    max_open: int = 6             # portfoyde ayni anda en fazla bekleyen emir + acik pozisyon (toplam risk <= max_open * risk_pct)

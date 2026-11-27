@@ -135,23 +135,27 @@ def walk_forward(cands: pd.DataFrame, p: Params) -> pd.DataFrame:
     return out, table
 
 
-def accept_one_at_a_time(trades: pd.DataFrame) -> pd.DataFrame:
-    """Ayni paritede ayni anda tek bekleyen emir ya da tek acik pozisyon kurali."""
+def accept_one_at_a_time(trades: pd.DataFrame, max_open: int | None = None) -> pd.DataFrame:
+    """Kurallar: ayni paritede ayni anda tek bekleyen emir ya da tek acik pozisyon;
+    portfoyde ayni anda en fazla `max_open` emir/pozisyon (toplam risk siniri)."""
     keep = []
     busy_until = {}
-    t = trades[trades["take"]].sort_values("signal_ns")
+    t = trades[trades["take"]].sort_values("signal_ns", kind="stable")
     for idx, r in zip(t.index, t.itertuples()):
         key = getattr(r, "pair", "X")
         if busy_until.get(key, -1) > r.signal_ns:
+            continue
+        if max_open is not None and sum(v > r.signal_ns for v in busy_until.values()) >= max_open:
             continue
         busy_until[key] = r.end_ns
         keep.append(idx)
     return t.loc[keep]
 
 
-def run_portfolio(trades: pd.DataFrame, risk_pct: float, start_equity: float = 10_000.0):
-    """Sadece 'take' olanlar; ayni paritede ayni anda tek emir/pozisyon. Bilesik %risk ile sermaye egrisi."""
-    acc = accept_one_at_a_time(trades.reset_index(drop=True))
+def run_portfolio(trades: pd.DataFrame, risk_pct: float, start_equity: float = 10_000.0,
+                  max_open: int | None = None):
+    """Sadece 'take' olanlar; ayni paritede tek emir/pozisyon, portfoyde en fazla max_open. Bilesik %risk."""
+    acc = accept_one_at_a_time(trades.reset_index(drop=True), max_open)
     ex = acc[acc["status"] == FILLED].reset_index(drop=True)
     if ex.empty:
         return ex, pd.Series(dtype=float)
@@ -182,7 +186,8 @@ def metrics(ex: pd.DataFrame, curve: pd.Series, start_equity=10_000.0) -> dict:
     days = (curve.index[-1] - pd.to_datetime(ex["fill_ns"].min())).days or 1
     total = (curve.iloc[-1] / start_equity - 1) * 100
     cagr = ((curve.iloc[-1] / start_equity) ** (365.25 / days) - 1) * 100
-    return dict(trades=len(R), win_rate=round((R > 0).mean() * 100, 1), avg_R=round(R.mean(), 3),
+    weeks = max(days / 7, 1)
+    return dict(trades=len(R), per_week=round(len(R) / weeks, 2), win_rate=round((R > 0).mean() * 100, 1), avg_R=round(R.mean(), 3),
                 total_R=round(R.sum(), 1), profit_factor=round(wins / losses, 2) if losses else np.inf,
                 return_pct=round(total, 1), cagr_pct=round(cagr, 1), max_dd_pct=round(dd, 1),
                 tp=int((ex["exit"] == 1).sum()), sl=int((ex["exit"] == 2).sum()),
