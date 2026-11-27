@@ -76,6 +76,29 @@ def cmd_signal(a):
     print(current_signals(a.pair.upper(), a.tf, a.htf, p, df, a.balance, cross))
 
 
+def cmd_reversals(a):
+    from .reversals import analyze, compare, pattern_table
+    pair = a.pair.upper()
+    os.makedirs("reports", exist_ok=True)
+    ev, base = analyze(load_m1(pair), pair, a.threshold)
+    br = len(ev) / (len(ev) + len(base))
+    print(f"{pair}: %{a.threshold} ve uzeri {len(ev)} donus, karsilastirma icin {len(base)} siradan dip/tepe "
+          f"(temel donus orani %{br * 100:.2f})")
+    pre = f"reports/{pair}_{a.threshold:g}pct"
+    cols = ["time", "type", "price", "sonraki_hareket_pip", "sonraki_hareket_pct", "sure_saat", "sebepler"]
+    ev[cols + [c for c in ev.columns if c not in cols]].to_csv(f"{pre}_donusler.csv", index=False)
+    cmp = compare(ev, base)
+    cmp.to_csv(f"{pre}_ozellikler.csv", index=False)
+    print("\nSebep adaylari (lift = donuslerde siradan noktalara gore kac kat daha sik):")
+    print(cmp.head(15).to_string(index=False))
+    for tf in ("M15", "H1", "H4"):
+        t = pattern_table(ev, base, tf)
+        t.to_csv(f"{pre}_formasyon_{tf}.csv", index=False)
+        print(f"\n{tf} donus mumu formasyonlari (ilk 8):")
+        print(t.head(8).to_string(index=False))
+    print(f"\nKayit: {pre}_donusler.csv, {pre}_ozellikler.csv, {pre}_formasyon_<TF>.csv")
+
+
 def main():
     ap = argparse.ArgumentParser(prog="candlemodel", description="Sadece OHLC ile trend yonlu limit-emir modeli")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -95,8 +118,11 @@ def main():
             s.add_argument("--csv", default=None, help="MT4/MT5'ten disa aktarilmis OHLC CSV (M1..H4)")
             s.add_argument("--csv-offset", type=float, default=7.0, help="CSV saati EST'den kac saat ileri (NY-kapanis broker: 7)")
             s.add_argument("--usdjpy", type=float, default=None, help="JPY kotasyonlu paritelerde lot hesabi icin")
+    r = sub.add_parser("reversals", help="%X'lik donuslerin sebeplerini mumlarda arar")
+    r.add_argument("--pair", default="EURUSD")
+    r.add_argument("--threshold", type=float, default=0.5, help="donus buyuklugu (yuzde)")
     a = ap.parse_args()
-    {"backtest": cmd_backtest, "signal": cmd_signal}[a.cmd](a)
+    {"backtest": cmd_backtest, "signal": cmd_signal, "reversals": cmd_reversals}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 from dataclasses import dataclass, field
 
 # Zaman dilimleri (dakika). En dusuk M15, en yuksek W1.
-TF_MINUTES = {"M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440, "W1": 10080}
+TF_MINUTES = {"M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440, "W1": 10080}
 
 # Islem zaman dilimi -> trendin belirlendigi BUYUK zaman dilimi
 HTF_MAP = {"M15": "H4", "M30": "H4", "H1": "D1", "H4": "D1", "D1": "W1"}

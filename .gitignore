@@ -1,4 +1,6 @@
 data/
 __pycache__/
 *.pyc
-reports/*.csv
+reports/trades_*.csv
+reports/equity_*.csv
+reports/summary.csv
