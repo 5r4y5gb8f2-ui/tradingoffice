@@ -1,0 +1,50 @@
+formasyon,donus,toplam,donus_olasiligi_pct,lift
+guclu dusen -> cekic (uzun alt fitil),42.0,473.0,8.88,3.07
+dusen -> cekic (uzun alt fitil),50.0,582.0,8.59,2.97
+ters cekic (uzun ust fitil) -> cekic (uzun alt fitil),25.0,346.0,7.23,2.5
+guclu dusen -> yukselen,49.0,717.0,6.83,2.36
+guclu dusen -> guclu yukselen,40.0,613.0,6.53,2.26
+guclu dusen -> dusen,48.0,747.0,6.43,2.22
+doji/kararsiz -> cekic (uzun alt fitil),16.0,267.0,5.99,2.07
+guclu dusen -> doji/kararsiz,26.0,442.0,5.88,2.04
+cekic (uzun alt fitil) -> cekic (uzun alt fitil),16.0,319.0,5.02,1.74
+dusen -> dusen,36.0,766.0,4.7,1.63
+doji/kararsiz -> dusen,17.0,410.0,4.15,1.43
+dusen -> yukselen,30.0,806.0,3.72,1.29
+ters cekic (uzun ust fitil) -> yukselen,20.0,547.0,3.66,1.26
+guclu dusen -> guclu dusen,22.0,612.0,3.59,1.24
+doji/kararsiz -> guclu dusen,12.0,336.0,3.57,1.24
+dusen -> doji/kararsiz,12.0,364.0,3.3,1.14
+cekic (uzun alt fitil) -> dusen,17.0,545.0,3.12,1.08
+cekic (uzun alt fitil) -> guclu dusen,13.0,419.0,3.1,1.07
+dusen -> guclu yukselen,20.0,672.0,2.98,1.03
+dusen -> guclu dusen,20.0,748.0,2.67,0.93
+yukselen -> dusen,21.0,832.0,2.52,0.87
+ters cekic (uzun ust fitil) -> guclu dusen,11.0,469.0,2.35,0.81
+ters cekic (uzun ust fitil) -> guclu yukselen,9.0,397.0,2.27,0.78
+ters cekic (uzun ust fitil) -> dusen,12.0,585.0,2.05,0.71
+doji/kararsiz -> yukselen,8.0,397.0,2.02,0.7
+yukselen -> cekic (uzun alt fitil),11.0,554.0,1.99,0.69
+yukselen -> guclu dusen,13.0,678.0,1.92,0.66
+guclu yukselen -> dusen,13.0,707.0,1.84,0.64
+guclu yukselen -> guclu dusen,11.0,611.0,1.8,0.62
+guclu dusen -> ters cekic (uzun ust fitil),9.0,501.0,1.8,0.62
+doji/kararsiz -> guclu yukselen,5.0,297.0,1.68,0.58
+guclu yukselen -> doji/kararsiz,6.0,418.0,1.44,0.5
+doji/kararsiz -> doji/kararsiz,3.0,216.0,1.39,0.48
+cekic (uzun alt fitil) -> yukselen,7.0,540.0,1.3,0.45
+yukselen -> doji/kararsiz,4.0,355.0,1.13,0.39
+guclu yukselen -> yukselen,7.0,699.0,1.0,0.35
+cekic (uzun alt fitil) -> guclu yukselen,4.0,400.0,1.0,0.35
+guclu yukselen -> cekic (uzun alt fitil),5.0,501.0,1.0,0.35
+ters cekic (uzun ust fitil) -> doji/kararsiz,3.0,311.0,0.96,0.33
+yukselen -> guclu yukselen,4.0,616.0,0.65,0.22
+cekic (uzun alt fitil) -> doji/kararsiz,2.0,308.0,0.65,0.22
+guclu yukselen -> ters cekic (uzun ust fitil),2.0,395.0,0.51,0.18
+dusen -> ters cekic (uzun ust fitil),2.0,501.0,0.4,0.14
+guclu yukselen -> guclu yukselen,2.0,509.0,0.39,0.14
+yukselen -> yukselen,3.0,748.0,0.4,0.14
+yukselen -> ters cekic (uzun ust fitil),2.0,513.0,0.39,0.13
+cekic (uzun alt fitil) -> ters cekic (uzun ust fitil),1.0,282.0,0.35,0.12
+doji/kararsiz -> ters cekic (uzun ust fitil),0.0,245.0,0.0,0.0
+ters cekic (uzun ust fitil) -> ters cekic (uzun ust fitil),0.0,283.0,0.0,0.0
