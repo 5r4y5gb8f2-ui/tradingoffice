@@ -122,6 +122,20 @@ def cmd_hypotheses(a):
     print(f"Kayit: {pre}_hipotezler.csv, {pre}_donus_mum_sebepleri.csv")
 
 
+def cmd_sweep(a):
+    from .config import HOLDOUT, PAIRS
+    from .sweep import SweepParams, build_sweep_candidates, evaluate
+    p = SweepParams(ltf=a.ltf, ref=a.ref, entry=a.entry, rr=a.rr, trend=a.trend, depth=a.depth)
+    pairs = [x.strip().upper() for x in a.pairs.split(",")] if a.pairs != "all" else [x for x in PAIRS if x not in HOLDOUT]
+    allc = []
+    for pair in pairs:
+        raw = "data/holdout" if pair in HOLDOUT else "data/raw"
+        c = build_sweep_candidates(load_m1(pair, raw_dir=raw), pair, p)
+        allc.append(c)
+        print(pair, evaluate(c, p))
+    print("PORTFOY:", evaluate(pd.concat(allc).reset_index(drop=True), p))
+
+
 def main():
     ap = argparse.ArgumentParser(prog="candlemodel", description="Sadece OHLC ile trend yonlu limit-emir modeli")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -149,9 +163,14 @@ def main():
     hy.add_argument("--threshold", type=float, default=0.5, help="en az donus (yuzde)")
     hy.add_argument("--break-pct", dest="break_pct", type=float, default=0.2, help="seviye bu kadar kirilirsa basarisiz")
     hy.add_argument("--min-n", dest="min_n", type=int, default=60)
+    sw = sub.add_parser("sweep", help="onceki gun/hafta tepe-dip avi kurali backtest")
+    sw.add_argument("--pairs", default="all")
+    sw.add_argument("--ltf", default="H4"); sw.add_argument("--ref", default="W1")
+    sw.add_argument("--entry", default="xlow"); sw.add_argument("--rr", type=float, default=1.5)
+    sw.add_argument("--trend", default="against"); sw.add_argument("--depth", type=float, default=0.3)
     a = ap.parse_args()
     {"backtest": cmd_backtest, "signal": cmd_signal, "reversals": cmd_reversals,
-     "hypotheses": cmd_hypotheses}[a.cmd](a)
+     "hypotheses": cmd_hypotheses, "sweep": cmd_sweep}[a.cmd](a)
 
 
 if __name__ == "__main__":

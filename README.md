@@ -82,3 +82,20 @@ Parite bazında: EURUSD +%7.5, USDCAD +%6.3, CADJPY +%11.4.
 5. **Seçim yanlılığı:** H4 + %38.2 ayarı birçok kombinasyon arasından seçildi ve seçim sırasında
    2025–2026 verisine de bakıldı. Bu nedenle gerçek beklenti yukarıdaki tablodan **düşük** olabilir.
    Gerçek parayla kullanmadan önce en az 3–6 ay **demo hesapta ileriye dönük test** önerilir.
+
+## Araştırma günlüğü (dürüst özet)
+
+Hepsi 2023-01 → 2026-11, 1 dakikalık veriyle, spread + komisyon dahil, %1 risk.
+
+| # | Fikir | Geliştirme sonucu | Örneklem dışı sonuç | Karar |
+|---|---|---|---|---|
+| 1 | H4 fib %38.2 geri çekilme, D1 trend yönünde (`backtest`) | 3 parite: +0.18R, +%27 | 12 yeni parite: 3/12 kârlı, ort. **-0.12R** | ❌ şans |
+| 2 | Mum formasyonu olasılık filtresi | — | filtresizden kötü | ❌ |
+| 3 | %0.5 dönüşlerin sebepleri (`reversals`) | önceki gün H/L avı + yeni uç + H1 onay: dönüş ihtimali %2.9 → %21.5 | (geriye bakarak ölçüldü) | → 5'te test edildi |
+| 4 | "Şu mumun şu seviyesine temas" hipotezleri (`hypotheses`), 106.914 temas | 327 hipotez | dönemler arası korelasyon **-0.11**; ortalama %28.2 ≈ rastgele %28.6 | ❌ |
+| 5a | Önceki GÜN avı + H1 onay, gerçek zamanlı limit emir (`sweep --ltf H1 --ref D1`) | EURUSD: +0.14R | 14 parite: **-0.02…-0.07R** (maliyetsiz ~+0.10R, maliyet ~0.12R) | ❌ |
+| 5b | Önceki HAFTA avı + H4 onay, trende ters (`sweep`) | 15 parite: +0.09R, 1.3 işlem/hafta, dönemler tutarsız | **kilitli 8 parite: +0.01R, 4/8 kârlı** | ❌ başabaş |
+
+Sonuç: sadece OHLC ile denenen kuralların hiçbiri, maliyetler sonrası, hiç görmediği paritelerde
+kalıcı kazanç göstermedi. Geriye dönük "sebep" bulmak kolay (her dönüşte ortanca 3 mum seviyesi var),
+ama aynı yapılar dönüş olmayan yerlerde de aynı sıklıkta görülüyor.

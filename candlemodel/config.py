@@ -31,7 +31,17 @@ PAIRS = {
     "EURCAD": PairSpec(pip=0.0001, spread_pips=1.8, comm_pips=0.6),
     "EURAUD": PairSpec(pip=0.0001, spread_pips=1.8, comm_pips=0.6),
     "GBPCAD": PairSpec(pip=0.0001, spread_pips=2.5, comm_pips=0.6),
+    # kilitli test grubu (data/holdout)
+    "AUDCAD": PairSpec(pip=0.0001, spread_pips=1.5, comm_pips=0.6),
+    "NZDJPY": PairSpec(pip=0.01,   spread_pips=1.8, comm_pips=0.6),
+    "CHFJPY": PairSpec(pip=0.01,   spread_pips=2.0, comm_pips=0.6),
+    "GBPAUD": PairSpec(pip=0.0001, spread_pips=2.2, comm_pips=0.6),
+    "AUDNZD": PairSpec(pip=0.0001, spread_pips=1.8, comm_pips=0.6),
+    "EURNZD": PairSpec(pip=0.0001, spread_pips=2.5, comm_pips=0.6),
+    "GBPCHF": PairSpec(pip=0.0001, spread_pips=2.0, comm_pips=0.6),
+    "EURCHF": PairSpec(pip=0.0001, spread_pips=1.2, comm_pips=0.6),
 }
+HOLDOUT = ["AUDCAD", "NZDJPY", "CHFJPY", "GBPAUD", "AUDNZD", "EURNZD", "GBPCHF", "EURCHF"]
 
 
 @dataclass
