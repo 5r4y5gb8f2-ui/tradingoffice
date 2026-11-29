@@ -62,7 +62,8 @@ def _num(x, default=np.nan):
         return default
 
 
-def load_tokens(paths) -> dict[str, Token]:
+def load_tokens(paths, min_polls: int = 3) -> dict[str, Token]:
+    """min_polls: drop GeckoTerminal-sourced tokens from short smoke runs (fewer polls = shorter window)."""
     toks: dict[str, Token] = {}
     rows: dict[str, list] = defaultdict(list)
     who: dict[str, list] = defaultdict(list)
@@ -118,7 +119,8 @@ def load_tokens(paths) -> dict[str, Token]:
     if t0s:
         # RPC mode: only tokens whose trades were actually fetched are usable (a token
         # without a t0 record was skipped, NOT necessarily untraded)
-        toks = {m: t for m, t in toks.items() if m in t0s}
+        toks = {m: t for m, t in toks.items() if m in t0s and
+                not (t0s[m].get("src") == "gecko" and t0s[m].get("polls", 0) < min_polls)}
         for m, t in toks.items():
             bt = t0s[m].get("create_block_time")
             if bt:

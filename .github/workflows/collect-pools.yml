@@ -3,14 +3,16 @@ name: collect-launchpads
 # Read-only recorder for non-pump.fun launchpads (letsbonk, LaunchLab, Meteora, PumpSwap ...).
 # Separate job = separate runner = its own API rate limit. No wallet, no keys, no trading.
 on:
+  schedule:
+    - cron: "5 */6 * * *"   # every 6 h, ~5.5 h recording each -> near-continuous 24/7
   push:
+    branches: ["claude/**"]
     paths:
       - "collect/trigger_pools.txt"
-      - ".github/workflows/collect-pools.yml"
   workflow_dispatch:
 
 concurrency:
-  group: pools-${{ github.ref }}
+  group: collect-launchpads
   cancel-in-progress: false
 
 permissions:
@@ -22,6 +24,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-dns6u3   # research branch holds code + data
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,6 +37,7 @@ jobs:
         timeout-minutes: 330
         run: |
           read -r MIN TRACK < collect/trigger_pools.txt
+          if [ "${{ github.event_name }}" = "schedule" ]; then MIN=300; TRACK=30; fi
           python -m lab.cli record-pools --minutes "$MIN" --track-minutes "${TRACK:-30}" --out data/raw_pools
       - name: summary
         if: always()
@@ -51,7 +56,7 @@ jobs:
           git add data/raw_pools
           git commit -m "data: launchpad recording run ${{ github.run_id }}" || exit 0
           for i in 1 2 3 4 5 6; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase origin "claude/project-thread-dns6u3" && git push origin "HEAD:claude/project-thread-dns6u3" && exit 0
             sleep $((i*15))
           done
           exit 1

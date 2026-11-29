@@ -2,10 +2,12 @@ name: collect-pumpfun
 
 # Read-only market data recorder. No wallet, no keys, no trading.
 on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 h, ~5.5 h recording each -> near-continuous 24/7
   push:
+    branches: ["claude/**"]
     paths:
       - "collect/trigger.txt"
-      - ".github/workflows/collect.yml"
   workflow_dispatch:
     inputs:
       minutes:
@@ -13,7 +15,7 @@ on:
         default: "330"
 
 concurrency:
-  group: collect-${{ github.ref }}
+  group: collect-pumpfun
   cancel-in-progress: false
 
 permissions:
@@ -25,6 +27,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-dns6u3   # research branch holds code + data
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -46,7 +50,8 @@ jobs:
         run: |
           MIN="${{ github.event.inputs.minutes }}"
           TRACK=30
-          if [ -z "$MIN" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ]; then MIN=300; TRACK=30;
+          elif [ -z "$MIN" ]; then
             read -r MIN TRACK_IN < collect/trigger.txt
             TRACK=${TRACK_IN:-30}
           fi
@@ -70,7 +75,7 @@ jobs:
           git add data/raw data/probe
           git commit -m "data: pump.fun recording run ${{ github.run_id }}" || exit 0
           for i in 1 2 3 4; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase origin "claude/project-thread-dns6u3" && git push origin "HEAD:claude/project-thread-dns6u3" && exit 0
             sleep $((i*10))
           done
           exit 1
