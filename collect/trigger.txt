@@ -1,3 +1,4 @@
-15
-# Line 1 = recording minutes for the next GitHub Actions collection run (max ~330).
+8 4
+# Line 1 = "<recording minutes> <tracking minutes per token>" for the next GitHub Actions run.
+# Total run time ~= recording + tracking + up to 15 min trade backfill (keep under ~330).
 # Editing and pushing this file starts a run. Data is committed to data/raw/ on this branch.

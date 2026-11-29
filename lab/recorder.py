@@ -2,7 +2,9 @@
 N minutes of trades, so the dataset has no survivorship bias.
 
 Sources (all public, read-only, no wallet):
-  * PumpPortal websocket  wss://pumpportal.fun/api/data   (create / trade / migration)
+  * PumpPortal websocket  wss://pumpportal.fun/api/data   (create / migration; per-token
+    trade streams need a funded API key, so trades come from Solana RPC instead)
+  * Solana RPC: every bonding-curve transaction of each token, decoded TradeEvent
   * token metadata URI (IPFS / pump.fun CDN) for social links
   * DexScreener /tokens/v1/solana/{mints}  for the end-of-run outcome snapshot
 
@@ -22,6 +24,8 @@ from pathlib import Path
 
 import aiohttp
 import websockets
+
+from .chain import Rpc
 
 WS_URL = os.environ.get("PUMPPORTAL_WS", "wss://pumpportal.fun/api/data")
 DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
@@ -59,18 +63,25 @@ class Sink:
 
 class Recorder:
     def __init__(self, out_dir: Path, minutes: float, track_minutes: float = 30.0,
-                 fetch_meta: bool = True, max_tracked: int = 4000):
+                 fetch_meta: bool = True, max_tracked: int = 4000, extra_minutes: float = 15):
         self.run_id = time.strftime("%Y%m%dT%H%M%S", time.gmtime())
         self.sink = Sink(out_dir, self.run_id)
         self.deadline = time.time() + minutes * 60
         self.track_ms = track_minutes * 60_000
         self.fetch_meta = fetch_meta
         self.max_tracked = max_tracked
+        self.extra_minutes = extra_minutes
+        self.finished = False
         self.tracked: dict[str, int] = {}   # mint -> created_at ms
         self.all_mints: list[str] = []
         self.stats = {"create": 0, "trade": 0, "migrate": 0, "reconnects": 0, "meta_ok": 0, "meta_fail": 0}
         self.ws = None
         self.meta_q: asyncio.Queue = asyncio.Queue()
+        self.enrich_q: asyncio.Queue = asyncio.Queue()
+        self.enrich_done = 0
+        self.enrich_skipped = 0
+        self.max_backlog = int(os.environ.get("ENRICH_MAX_BACKLOG", "400"))
+        self.trade_ws = bool(os.environ.get("PUMPPORTAL_API_KEY"))
         self.stop = asyncio.Event()
 
     # ------------------------------------------------------------------ ws
@@ -109,7 +120,14 @@ class Recorder:
             uri = msg.get("uri")
             if self.fetch_meta and uri:
                 self.meta_q.put_nowait((mint, uri))
-            return [mint]
+            curve_key = msg.get("bondingCurveKey")
+            if curve_key:
+                if self.enrich_q.qsize() < self.max_backlog:
+                    self.enrich_q.put_nowait((t + self.track_ms, mint, curve_key, msg.get("signature")))
+                else:
+                    self.enrich_skipped += 1
+                    self.sink.write({"_t": t, "_k": "info", "enrich_skipped": mint})
+            return [mint] if self.trade_ws else []
         return []
 
     async def ws_loop(self) -> None:
@@ -156,20 +174,75 @@ class Recorder:
                 old += [m for _, m in rest[: len(self.tracked) - len(old) - self.max_tracked]]
             for m in old:
                 self.tracked.pop(m, None)
-            if old:
+            if old and self.trade_ws:
                 try:
                     await self.unsubscribe(old)
                 except websockets.WebSocketException:
                     pass
 
+    # ------------------------------------------------------------- trades
+    async def enrich_worker(self, rpc: Rpc, hard_deadline: float) -> None:
+        while True:
+            if time.time() > hard_deadline:
+                return
+            try:
+                due, mint, curve_key, create_sig = await asyncio.wait_for(self.enrich_q.get(), timeout=2)
+            except asyncio.TimeoutError:
+                if self.stop.is_set() and self.enrich_q.empty():
+                    return
+                continue
+            wait = due / 1000 - time.time()
+            if wait > 0:
+                await asyncio.sleep(wait)
+            if time.time() > hard_deadline:
+                self.sink.write({"_t": now_ms(), "_k": "info", "enrich_skipped": mint})
+                return
+            try:
+                evs, info = await rpc.trades(mint, curve_key, until_ts=int(due / 1000) + 5)
+            except Exception as e:  # noqa: BLE001
+                self.sink.write({"_t": now_ms(), "_k": "info", "enrich_error": mint, "error": repr(e)[:200]})
+                continue
+            self.sink.write({"_t": now_ms(), "_k": "t0", "mint": mint, **info})
+            bal: dict[str, float] = {}
+            last_ts, k = None, 0
+            for ev in evs:
+                if ev["sig"] == create_sig:
+                    continue  # dev's initial buy is already in the create record
+                k = k + 1 if ev["timestamp"] == last_ts else 0
+                last_ts = ev["timestamp"]
+                d = ev["tokenAmount"] if ev["isBuy"] else -ev["tokenAmount"]
+                bal[ev["user"]] = max(0.0, bal.get(ev["user"], 0.0) + d)
+                self.sink.write({
+                    "_t": ev["timestamp"] * 1000 + min(k, 999), "_k": "trade", "src": "rpc",
+                    "mint": mint, "txType": "buy" if ev["isBuy"] else "sell",
+                    "traderPublicKey": ev["user"], "solAmount": ev["solAmount"],
+                    "tokenAmount": ev["tokenAmount"], "vSolInBondingCurve": ev["vSol"],
+                    "vTokensInBondingCurve": ev["vTok"], "newTokenBalance": bal[ev["user"]],
+                    "slot": ev["slot"]})
+                self.stats["trade"] += 1
+            self.enrich_done += 1
+
     # ------------------------------------------------------------ metadata
     async def meta_loop(self, session: aiohttp.ClientSession) -> None:
+        gateways = ["https://ipfs.io/ipfs/", "https://gateway.pinata.cloud/ipfs/", "https://dweb.link/ipfs/"]
+
+        async def fetch_json(uri: str):
+            urls = [uri]
+            if "/ipfs/" in uri:
+                cid = uri.split("/ipfs/", 1)[1]
+                urls = [g + cid for g in gateways]
+            for u in urls:
+                try:
+                    async with session.get(u, timeout=aiohttp.ClientTimeout(total=12)) as r:
+                        if r.status == 200:
+                            return await r.json(content_type=None)
+                except Exception:  # noqa: BLE001
+                    continue
+            raise ValueError("no gateway")
+
         async def one(mint: str, uri: str) -> None:
             try:
-                async with session.get(uri, timeout=aiohttp.ClientTimeout(total=8)) as r:
-                    if r.status != 200:
-                        raise ValueError(r.status)
-                    j = await r.json(content_type=None)
+                j = await fetch_json(uri)
                 rec = {"_t": now_ms(), "_k": "meta", "mint": mint}
                 for key in ("twitter", "telegram", "website", "showName", "createdOn"):
                     if key in j:
@@ -232,9 +305,11 @@ class Recorder:
             await asyncio.sleep(0.25)  # stay well under 300 req/min
 
     async def status_loop(self) -> None:
-        while not self.stop.is_set():
+        while not self.finished:
             await asyncio.sleep(60)
-            s = dict(self.stats, tracked=len(self.tracked), rows=self.sink.n)
+            s = dict(self.stats, tracked=len(self.tracked), rows=self.sink.n,
+                     enrich_done=self.enrich_done, enrich_backlog=self.enrich_q.qsize(),
+                     enrich_skipped=self.enrich_skipped)
             print(time.strftime("%H:%M:%S"), json.dumps(s), flush=True)
             self.sink.write({"_t": now_ms(), "_k": "info", "stats": s})
 
@@ -247,18 +322,28 @@ class Recorder:
                 pass
         headers = {"User-Agent": "research-recorder/0.1"}
         async with aiohttp.ClientSession(headers=headers) as session:
+            rpc = Rpc(session, rps=float(os.environ.get("RPC_RPS", "3.5")))
+            hard = self.deadline + self.track_ms / 1000 + self.extra_minutes * 60
             tasks = [asyncio.create_task(c) for c in (
-                self.ws_loop(), self.prune_loop(), self.meta_loop(session), self.status_loop())]
+                self.ws_loop(), self.prune_loop(), self.meta_loop(session))]
+            workers = [asyncio.create_task(self.enrich_worker(rpc, hard)) for _ in range(3)]
             while time.time() < self.deadline and not self.stop.is_set():
                 await asyncio.sleep(1)
             self.stop.set()
             if self.ws is not None:
                 await self.ws.close()
             await asyncio.wait(tasks, timeout=30)
+            print(f"recording stopped; finishing trade backfill (backlog {self.enrich_q.qsize()})", flush=True)
+            status = asyncio.create_task(self.status_loop())
+            await asyncio.wait(workers)
+            self.finished = True
+            status.cancel()
+            self.stats["rpc_calls"], self.stats["rpc_errors"] = rpc.calls, rpc.errors
             print("taking DexScreener outcome snapshot for", len(self.all_mints), "mints", flush=True)
             await self.dex_snapshot(session, "end_of_run")
         self.sink.close()
-        return dict(self.stats, mints=len(self.all_mints), rows=self.sink.n, run_id=self.run_id)
+        return dict(self.stats, mints=len(self.all_mints), rows=self.sink.n, run_id=self.run_id,
+                    enrich_done=self.enrich_done, enrich_skipped=self.enrich_skipped)
 
 
 def main() -> None:
@@ -268,8 +353,10 @@ def main() -> None:
     ap.add_argument("--track-minutes", type=float, default=30)
     ap.add_argument("--out", default="data/raw")
     ap.add_argument("--no-meta", action="store_true")
+    ap.add_argument("--extra-minutes", type=float, default=15)
     a = ap.parse_args()
-    rec = Recorder(Path(a.out), a.minutes, a.track_minutes, fetch_meta=not a.no_meta)
+    rec = Recorder(Path(a.out), a.minutes, a.track_minutes, fetch_meta=not a.no_meta,
+                   extra_minutes=a.extra_minutes)
     print(json.dumps(asyncio.run(rec.run())))
 
 

@@ -33,11 +33,17 @@ jobs:
       - name: tests
         run: python -m pytest -q tests
       - name: record
+        env:
+          SOLANA_RPC: ${{ secrets.SOLANA_RPC }}
         run: |
           MIN="${{ github.event.inputs.minutes }}"
-          if [ -z "$MIN" ]; then MIN=$(head -n1 collect/trigger.txt | tr -dc '0-9'); fi
-          echo "recording for $MIN minutes"
-          python -m lab.cli record --minutes "$MIN" --out data/raw
+          TRACK=30
+          if [ -z "$MIN" ]; then
+            read -r MIN TRACK_IN < collect/trigger.txt
+            TRACK=${TRACK_IN:-30}
+          fi
+          echo "recording for $MIN minutes, tracking each token $TRACK minutes"
+          python -m lab.cli record --minutes "$MIN" --track-minutes "$TRACK" --extra-minutes 15 --out data/raw
       - name: build + quick summary
         if: always()
         run: |

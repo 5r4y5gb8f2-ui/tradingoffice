@@ -34,7 +34,8 @@ def _clean(o):
 
 def cmd_record(a):
     from .recorder import Recorder
-    rec = Recorder(Path(a.out), a.minutes, a.track_minutes, fetch_meta=not a.no_meta)
+    rec = Recorder(Path(a.out), a.minutes, a.track_minutes, fetch_meta=not a.no_meta,
+                   extra_minutes=a.extra_minutes)
     print(json.dumps(asyncio.run(rec.run())))
 
 
@@ -130,7 +131,8 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("record"); r.add_argument("--minutes", type=float, default=30)
     r.add_argument("--track-minutes", type=float, default=30); r.add_argument("--out", default="data/raw")
-    r.add_argument("--no-meta", action="store_true"); r.set_defaults(fn=cmd_record)
+    r.add_argument("--no-meta", action="store_true"); r.add_argument("--extra-minutes", type=float, default=15)
+    r.set_defaults(fn=cmd_record)
     b = sp.add_parser("build"); b.add_argument("--raw", default="data/raw")
     b.add_argument("--out", default="data/dataset.parquet")
     b.add_argument("--T", type=int, nargs="+", default=[30, 60, 120, 300])

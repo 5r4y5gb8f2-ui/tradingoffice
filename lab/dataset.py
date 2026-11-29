@@ -39,6 +39,7 @@ class Token:
     # trades: columns t, buy(1/0), sol, tok, v_sol, v_tok, new_bal ; trader list kept separately
     tr: np.ndarray | None = None
     traders: list = field(default_factory=list)
+    dense_until: int | None = None   # unix s; after this only a subsample of trades (price path) exists
 
 
 def iter_raw(paths) -> "iter[dict]":
@@ -62,6 +63,7 @@ def load_tokens(paths) -> dict[str, Token]:
     toks: dict[str, Token] = {}
     rows: dict[str, list] = defaultdict(list)
     who: dict[str, list] = defaultdict(list)
+    t0s: dict[str, dict] = {}
     for r in iter_raw(paths):
         k = r.get("_k")
         m = r.get("mint")
@@ -89,6 +91,8 @@ def load_tokens(paths) -> dict[str, Token]:
                 toks[m].migrated_t = int(r["_t"])
             elif m not in toks:
                 rows.setdefault("__migr__" + m, []).append(int(r["_t"]))
+        elif k == "t0":
+            t0s[m] = r
         elif k == "meta":
             toks.setdefault(m, None)  # meta may arrive before create only in theory
             if toks.get(m) is not None:
@@ -97,6 +101,15 @@ def load_tokens(paths) -> dict[str, Token]:
             if toks.get(m) is not None:
                 toks[m].dex = r
     toks = {m: t for m, t in toks.items() if t is not None}
+    if t0s:
+        # RPC mode: only tokens whose trades were actually fetched are usable (a token
+        # without a t0 record was skipped, NOT necessarily untraded)
+        toks = {m: t for m, t in toks.items() if m in t0s}
+        for m, t in toks.items():
+            bt = t0s[m].get("create_block_time")
+            if bt:
+                t.t0 = int(bt) * 1000
+            t.dense_until = t0s[m].get("dense_until")
     for m, t in toks.items():
         rr = rows.get(m, [])
         if rr:
