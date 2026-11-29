@@ -48,6 +48,7 @@ class Sink:
         self.f = None
         self.hour = None
         self.n = 0
+        self.listeners: list = []   # callables(rec) - used by the desktop app's live engine
 
     def write(self, rec: dict) -> None:
         now = time.gmtime()
@@ -58,6 +59,11 @@ class Sink:
             self.f = gzip.open(self.dir / f"{self.run_id}_{h}.jsonl.gz", "at", compresslevel=6)
         self.f.write(json.dumps(rec, separators=(",", ":")) + "\n")
         self.n += 1
+        for fn in self.listeners:
+            try:
+                fn(rec)
+            except Exception as e:  # noqa: BLE001 - a listener must never break recording
+                print("listener error:", repr(e), file=sys.stderr)
 
     def close(self) -> None:
         if self.f:
@@ -76,6 +82,7 @@ class Recorder:
         self.max_tracked = max_tracked
         self.extra_minutes = extra_minutes
         self.finished = False
+        self.install_signals = True
         self.tracked: dict[str, int] = {}   # mint -> created_at ms
         self.all_mints: list[str] = []
         self.stats = {"create": 0, "trade": 0, "migrate": 0, "reconnects": 0, "meta_ok": 0, "meta_fail": 0}
@@ -85,9 +92,10 @@ class Recorder:
         self.enrich_done = 0
         self.enrich_skipped = 0
         self.max_backlog = int(os.environ.get("ENRICH_MAX_BACKLOG", "400"))
-        self.trade_ws = bool(os.environ.get("PUMPPORTAL_API_KEY"))
-        # trade source: private RPC if given (exact, fast), else GeckoTerminal polling
-        self.mode = "rpc" if os.environ.get("SOLANA_RPC") else "gecko"
+        self.api_key = os.environ.get("PUMPPORTAL_API_KEY", "")
+        self.trade_ws = bool(self.api_key)
+        # trade source: PumpPortal key (live stream) > private RPC (exact) > GeckoTerminal polling
+        self.mode = "ws" if self.trade_ws else ("rpc" if os.environ.get("SOLANA_RPC") else "gecko")
         tm = self.track_ms
         self.poll_offsets = sorted({int(min(tm, x)) for x in (5 * 60_000, 15 * 60_000, tm)})
         self.gheap: list = []
@@ -130,7 +138,7 @@ class Recorder:
             if self.fetch_meta and uri:
                 self.meta_q.put_nowait((mint, uri))
             curve_key = msg.get("bondingCurveKey")
-            if curve_key:
+            if curve_key and self.mode != "ws":
                 if self.mode == "gecko":
                     if len(self.gheap) // len(self.poll_offsets) < self.max_backlog:
                         for i, off in enumerate(self.poll_offsets):
@@ -150,7 +158,8 @@ class Recorder:
         backoff = 1
         while not self.stop.is_set():
             try:
-                async with websockets.connect(WS_URL, ping_interval=20, ping_timeout=20,
+                url = WS_URL + (f"?api-key={self.api_key}" if self.api_key else "")
+                async with websockets.connect(url, ping_interval=20, ping_timeout=20,
                                               max_size=2 ** 22) as ws:
                     self.ws = ws
                     backoff = 1
@@ -364,7 +373,7 @@ class Recorder:
 
     async def run(self) -> dict:
         loop = asyncio.get_running_loop()
-        for sig in (signal.SIGINT, signal.SIGTERM):
+        for sig in ((signal.SIGINT, signal.SIGTERM) if self.install_signals else ()):
             try:
                 loop.add_signal_handler(sig, self.stop.set)
             except NotImplementedError:
