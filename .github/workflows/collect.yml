@@ -1,0 +1,81 @@
+name: collect-pumpfun
+
+# Read-only market data recorder. No wallet, no keys, no trading.
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 h, ~5.5 h recording each -> near-continuous 24/7
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "collect/trigger.txt"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "recording minutes"
+        default: "330"
+
+concurrency:
+  group: collect-pumpfun
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-dns6u3   # research branch holds code + data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: tests
+        run: python -m pytest -q tests
+      - name: probe GeckoTerminal coverage of pump.fun curves
+        continue-on-error: true
+        run: |
+          mkdir -p data/probe
+          curl -s "https://api.geckoterminal.com/api/v2/networks/solana/tokens/4YvwqA8XQ6HR6RKs3QkGojbsgu6Amt4iQqyivRjcpump/pools" -o data/probe/token_pools.json || true
+          curl -s "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1" -o data/probe/new_pools.json || true
+          head -c 600 data/probe/token_pools.json; echo
+      - name: record
+        timeout-minutes: 330
+        env:
+          SOLANA_RPC: ${{ secrets.SOLANA_RPC }}
+        run: |
+          MIN="${{ github.event.inputs.minutes }}"
+          TRACK=30
+          if [ "${{ github.event_name }}" = "schedule" ]; then MIN=300; TRACK=30;
+          elif [ -z "$MIN" ]; then
+            read -r MIN TRACK_IN < collect/trigger.txt
+            TRACK=${TRACK_IN:-30}
+          fi
+          echo "recording for $MIN minutes, tracking each token $TRACK minutes"
+          python -m lab.cli record --minutes "$MIN" --track-minutes "$TRACK" --extra-minutes 15 --out data/raw
+      - name: build + quick summary
+        if: always()
+        run: |
+          python -m lab.cli build --raw data/raw --out /tmp/dataset.parquet | tee /tmp/summary.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-${{ github.run_id }}
+          path: data/raw
+          retention-days: 30
+      - name: commit data to this branch
+        if: always()
+        run: |
+          git config user.name "collector-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/raw data/probe
+          git commit -m "data: pump.fun recording run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4; do
+            git pull --rebase origin "claude/project-thread-dns6u3" && git push origin "HEAD:claude/project-thread-dns6u3" && exit 0
+            sleep $((i*10))
+          done
+          exit 1

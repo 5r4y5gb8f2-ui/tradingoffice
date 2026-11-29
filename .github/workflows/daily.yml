@@ -1,0 +1,44 @@
+name: daily-retrain
+
+# Daily walk-forward: learn on all previous days, test once on the newest 24 h,
+# placebo check, promote rules that passed on >= 2 different days. No trading.
+on:
+  schedule:
+    - cron: "20 1 * * *"   # 04:20 Istanbul
+  workflow_dispatch:
+
+concurrency:
+  group: daily-retrain
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-dns6u3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: walk-forward search
+        run: python -m lab.daily --raw data/raw --raw-pools data/raw_pools --out reports/daily
+      - name: commit reports
+        if: always()
+        run: |
+          git config user.name "collector-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports
+          git commit -m "reports: daily walk-forward $(date -u +%F)" || exit 0
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin claude/project-thread-dns6u3 && git push origin HEAD:claude/project-thread-dns6u3 && exit 0
+            sleep $((i*15))
+          done
+          exit 1
