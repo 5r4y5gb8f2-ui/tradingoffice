@@ -101,10 +101,13 @@ class Services:
         self.retrain["running"] = True
         self.store.log("gece eğitimi başladı (walk-forward + plasebo)")
         root = Path(__file__).resolve().parent.parent
-        cmd = [sys.executable, "-m", "lab.daily", "--raw", str(self.raw), "--raw-pools", str(self.raw_pools),
+        head = [sys.executable, "--daily"] if getattr(sys, "frozen", False) else [sys.executable, "-m", "lab.daily"]
+        cmd = [*head, "--raw", str(self.raw), "--raw-pools", str(self.raw_pools),
                "--out", str(self.reports / "daily")]
-        proc = await asyncio.create_subprocess_exec(*cmd, cwd=str(root), stdout=asyncio.subprocess.PIPE,
-                                                    stderr=asyncio.subprocess.STDOUT)
+        kw = {"creationflags": 0x08000000} if os.name == "nt" else {}  # CREATE_NO_WINDOW
+        proc = await asyncio.create_subprocess_exec(*cmd, cwd=str(root if root.exists() else self.home),
+                                                    stdout=asyncio.subprocess.PIPE,
+                                                    stderr=asyncio.subprocess.STDOUT, **kw)
         out, _ = await proc.communicate()
         (self.reports).mkdir(parents=True, exist_ok=True)
         (self.reports / "last_retrain.log").write_bytes(out or b"")

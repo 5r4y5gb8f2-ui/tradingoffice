@@ -15,6 +15,7 @@ from .store import DEFAULTS, save_settings
 
 STATIC = Path(__file__).parent / "static"
 svc: Services | None = None
+on_show = None  # set by the desktop shell
 
 
 @asynccontextmanager
@@ -119,6 +120,13 @@ async def retrain():
         return JSONResponse({"ok": False, "msg": "zaten çalışıyor"})
     asyncio.create_task(svc.run_retrain())
     return {"ok": True}
+
+
+@app.post("/api/show")
+def show():
+    if on_show:
+        on_show()
+    return {"ok": on_show is not None}
 
 
 def main():

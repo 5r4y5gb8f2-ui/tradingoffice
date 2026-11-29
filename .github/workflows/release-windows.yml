@@ -2,30 +2,60 @@ name: windows-release
 on:
   push:
     branches: ["claude/**"]
-    paths: ["app/**", "lab/**", "windows/**", "KURULUM.bat", "requirements-app.txt", ".github/workflows/release-windows.yml"]
+    paths: ["app/**", "lab/**", "installer/**", "run_desktop.py", "requirements-app.txt", ".github/workflows/release-windows.yml"]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency: windows-release
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Build zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
         run: |
-          mkdir -p out/TradeOfficeLab
-          cp -r app lab windows docs KURULUM.bat requirements-app.txt README.md out/TradeOfficeLab/
-          [ -d data ] && cp -r data out/TradeOfficeLab/ || true
-          [ -d reports ] && cp -r reports out/TradeOfficeLab/ || true
-          find out -name __pycache__ -prune -exec rm -rf {} +
-          (cd out && zip -qr ../TradeOfficeLab.zip TradeOfficeLab)
-          ls -lh TradeOfficeLab.zip
+          python -m pip install --upgrade pip
+          pip install -r requirements-app.txt pywebview pystray pillow pyinstaller
+      - name: Seed data (cloud-collected data bundled for first start)
+        shell: bash
+        run: |
+          mkdir -p seed/data
+          [ -d data/raw ] && cp -r data/raw seed/data/ || true
+          [ -d data/raw_pools ] && cp -r data/raw_pools seed/data/ || true
+          [ -d reports ] && cp -r reports seed/ || true
+          mkdir -p seed/data/raw
+      - name: PyInstaller
+        run: >
+          pyinstaller --noconfirm --windowed --name TradeOfficeLab --icon installer/icon.ico
+          --add-data "app/static;app/static" --add-data "seed;seed"
+          --collect-submodules uvicorn --collect-submodules lab --collect-submodules app
+          --hidden-import webview.platforms.edgechromium --hidden-import pystray._win32
+          run_desktop.py
+      - name: Self-test the built exe
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\TradeOfficeLab\TradeOfficeLab.exe -ArgumentList "--selftest" -PassThru -Wait
+          Get-Content selftest.log
+          if ($p.ExitCode -ne 0) { throw "selftest failed: $($p.ExitCode)" }
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          $ver = "0.2.$env:GITHUB_RUN_NUMBER"
+          & $iscc "/DAppVersion=$ver" installer\TradeOfficeLab.iss
+          if ($LASTEXITCODE -ne 0) { throw "iscc failed" }
+          Get-Item dist\TradeOfficeLab-Setup.exe
       - name: Publish release
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete windows-latest --yes --cleanup-tag || true
-          gh release create windows-latest TradeOfficeLab.zip --target "${{ github.sha }}" \
+          gh release create windows-latest dist/TradeOfficeLab-Setup.exe --target "${{ github.sha }}" \
             --title "Trade Office Lab (Windows)" \
-            --notes "İndir, zip'i bir klasöre çıkar, KURULUM.bat dosyasına çift tıkla. Ayrıntı: docs/WINDOWS_KURULUM.md. Kağıt üstü mod: gerçek para kullanılmaz."
+            --notes "TradeOfficeLab-Setup.exe dosyasını indir ve çalıştır. Kağıt üstü mod: gerçek para kullanılmaz, cüzdan bağlanmaz."
