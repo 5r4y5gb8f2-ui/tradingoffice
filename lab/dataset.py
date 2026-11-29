@@ -194,6 +194,11 @@ def _from_gecko(tok: Token, polls: list[dict], create_sig: str):
         vt = vt - tokamt if buy else vt + tokamt
         if vt <= 0:
             continue
+        # missing trades / rounding can drift the rebuilt state; the curve can never
+        # hold more tokens than at launch, so clamp and re-anchor from execution price
+        if vt > curve.INITIAL_VIRTUAL_TOKENS:
+            p = sol / tokamt
+            vt = min(curve.INITIAL_VIRTUAL_TOKENS, (k / p) ** 0.5)
         vs = k / vt
         w = x.get("trader") or ""
         bal[w] = max(0.0, bal.get(w, 0.0) + (tokamt if buy else -tokamt))
