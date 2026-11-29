@@ -1,0 +1,62 @@
+name: collect-pumpfun
+
+# Read-only market data recorder. No wallet, no keys, no trading.
+on:
+  push:
+    paths:
+      - "collect/trigger.txt"
+      - ".github/workflows/collect.yml"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "recording minutes"
+        default: "330"
+
+concurrency:
+  group: collect-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: tests
+        run: python -m pytest -q tests
+      - name: record
+        run: |
+          MIN="${{ github.event.inputs.minutes }}"
+          if [ -z "$MIN" ]; then MIN=$(head -n1 collect/trigger.txt | tr -dc '0-9'); fi
+          echo "recording for $MIN minutes"
+          python -m lab.cli record --minutes "$MIN" --out data/raw
+      - name: build + quick summary
+        if: always()
+        run: |
+          python -m lab.cli build --raw data/raw --out /tmp/dataset.parquet | tee /tmp/summary.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-${{ github.run_id }}
+          path: data/raw
+          retention-days: 30
+      - name: commit data to this branch
+        if: always()
+        run: |
+          git config user.name "collector-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/raw
+          git commit -m "data: pump.fun recording run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i*10))
+          done
+          exit 1
