@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Office Lab</title>
+<style>
+:root{--bg:#0b0e14;--panel:#121722;--panel2:#171d2b;--line:#232b3d;--txt:#e7eaf1;--mut:#8a93a6;--acc:#5b9dff;--pos:#2fd47a;--neg:#ff5d6c;--warn:#f2b84b;--r:10px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--acc)}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);background:#0d111a;position:sticky;top:0;z-index:5}
+.logo{font-weight:700;letter-spacing:.3px;font-size:16px}.logo span{color:var(--acc)}
+.paper{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid #4a3d16;background:#1f1a0b;color:var(--warn)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--mut);margin-right:6px}.dot.ok{background:var(--pos);box-shadow:0 0 0 3px rgba(47,212,122,.15)}.dot.bad{background:var(--neg)}
+nav{display:flex;gap:4px;padding:10px 20px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{background:none;border:1px solid transparent;color:var(--mut);padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit;white-space:nowrap}
+nav button.on{color:var(--txt);background:var(--panel2);border-color:var(--line)}
+main{padding:18px 20px;max-width:1400px;margin:0 auto}
+.grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.k2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card h3{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.kpi .v{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}.kpi .s{color:var(--mut);font-size:12px;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px}tr.click{cursor:pointer}tr.click:hover{background:var(--panel2)}
+.b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600}
+.b.buy{background:rgba(47,212,122,.15);color:var(--pos)}.b.no{background:rgba(138,147,166,.15);color:var(--mut)}.b.veto{background:rgba(255,93,108,.15);color:var(--neg)}.b.wait{background:rgba(91,157,255,.12);color:var(--acc)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mut{color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;width:90px}.bar i{display:block;height:100%;background:var(--acc)}
+.scroll{overflow:auto;max-height:560px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.p{background:var(--acc);color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
+button.p:disabled{opacity:.5}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+label.f input,label.f select{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:8px;font:inherit;min-width:180px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);padding:18px;overflow:auto;transform:translateX(100%);transition:.2s;z-index:10}
+.drawer.on{transform:none}.close{float:right;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+.agent{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;background:var(--panel2)}
+.note{color:var(--mut);font-size:12.5px}
+svg.eq{width:100%;height:120px}
+.hide{display:none}
+code{background:var(--panel2);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Trade Office <span>Lab</span></div>
+  <div class="mut" id="hdr"><span class="dot" id="d1"></span>bağlanıyor…</div>
+  <div class="paper">KAĞIT ÜSTÜ MOD · gerçek para kullanılmıyor</div>
+</header>
+<nav id="nav">
+  <button data-t="ov" class="on">Genel bakış</button>
+  <button data-t="live">Canlı tokenler</button>
+  <button data-t="pos">Kağıt işlemler</button>
+  <button data-t="res">Araştırma</button>
+  <button data-t="log">Kayıtlar</button>
+  <button data-t="set">Ayarlar</button>
+</nav>
+<main>
+  <section id="ov">
+    <div class="grid k4" id="kpis"></div>
+    <div class="grid k2" style="margin-top:14px">
+      <div class="card"><h3>Kağıt üstü kâr/zarar (SOL)</h3><svg class="eq" id="eq" viewBox="0 0 600 120" preserveAspectRatio="none"></svg><div class="note" id="eqnote"></div></div>
+      <div class="card"><h3>Kayıtçılar</h3><div id="collectors"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Son kararlar</h3><div class="scroll" style="max-height:320px"><table id="lastdec"></table></div></div>
+  </section>
+  <section id="live" class="hide">
+    <div class="card"><h3>Yeni pump.fun tokenleri (canlı)</h3>
+      <div class="note" id="livenote" style="margin-bottom:8px"></div>
+      <div class="scroll"><table id="toks"></table></div></div>
+  </section>
+  <section id="pos" class="hide">
+    <div class="grid k4" id="pk"></div>
+    <div class="card" style="margin-top:14px"><h3>Açık pozisyonlar</h3><table id="open"></table></div>
+    <div class="card" style="margin-top:14px"><h3>Kapanan işlemler</h3><div class="scroll"><table id="closed"></table></div></div>
+  </section>
+  <section id="res" class="hide">
+    <div class="card"><h3>Gece eğitimi</h3>
+      <div class="row"><button class="p" id="rt">Şimdi eğit</button><span class="note" id="rtnote"></span></div>
+      <p class="note">Önceki bütün günlerden öğrenir, son 24 saatte (hiç görmediği veride) bir kez test eder ve sonuçları karıştırılmış veride plasebo kontrolü yapar. Bir kural ancak en az 2 farklı günün testini geçerse ajanlara yüklenir.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Ajanlara yüklenen kurallar</h3><table id="rules"></table></div>
+    <div class="card" style="margin-top:14px"><h3>Günlük raporlar</h3><div id="reps"></div></div>
+  </section>
+  <section id="log" class="hide"><div class="card"><h3>Sistem kayıtları</h3><div class="scroll"><table id="logs"></table></div></div></section>
+  <section id="set" class="hide">
+    <div class="card"><h3>Karar ve risk (kağıt üstü)</h3><div class="form" id="f1"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Veri kaynakları</h3><div class="form" id="f2"></div>
+      <p class="note">PumpPortal anahtarı canlı işlem akışını açar (PumpPortal'da 0,02 SOL yüklü bir anahtar gerekir). Özel RPC (Helius, QuickNode) daha hızlı ve tam veri sağlar. İkisi de boşsa işlemler GeckoTerminal'den gecikmeli gelir ve kararlar lansmandan ~5 dk sonra verilir. Anahtarlar sadece bu bilgisayarda saklanır.</p></div>
+    <div class="row" style="margin-top:14px"><button class="p" id="save">Kaydet</button><span class="note" id="savenote"></span></div>
+  </section>
+</main>
+<div class="drawer" id="drw"><button class="close" onclick="drw.classList.remove('on')">×</button><div id="drwc"></div></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const J=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+const sol=(x,d=4)=>x==null?'—':(x>=0?'+':'')+Number(x).toFixed(d);
+const pct=x=>x==null?'—':(x*100).toFixed(1)+'%';
+const ago=ms=>{const s=Math.round((Date.now()-ms)/1000);return s<60?s+' sn':s<3600?Math.round(s/60)+' dk':Math.round(s/3600)+' sa'};
+const dur=s=>s<60?s+' sn':s<3600?Math.round(s/60)+' dk':(s/3600).toFixed(1)+' sa';
+let tab='ov';
+const AG={security:'Güvenlik',dev:'Dev cüzdanı',holders:'Holder dağılımı',flow:'Alım/satım akışı',momentum:'Momentum',social:'Sosyal',smart_money:'Akıllı para',regime:'Piyasa rejimi',strategy:'Doğrulanmış strateji'};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==tab));refresh()};
+function badge(v){if(!v)return '<span class="b wait">bekliyor</span>';if(v.buy)return '<span class="b buy">AL</span>';if(v.verdicts.some(a=>a.veto))return '<span class="b veto">VETO</span>';return '<span class="b no">ALMA</span>'}
+function kpi(t,v,s,cls=''){return `<div class="card kpi"><h3>${t}</h3><div class="v ${cls}">${v}</div><div class="s">${s||''}</div></div>`}
+function showVerdict(sym,v){if(!v){$('drwc').innerHTML='<p class="note">Henüz karar verilmedi.</p>';drw.classList.add('on');return}
+ $('drwc').innerHTML=`<h2 style="margin:0 0 4px">${esc(sym)}</h2><div class="row">${badge(v)}<span class="mut">skor ${v.score} · lansmandan ${v.age_s} sn sonra</span></div>
+ <p class="note">mcap ${v.mcap_sol} SOL · curve ${pct(v.progress)} · tekil alıcı ${v.uniq_buyers} · top10 ${pct(v.top10)}</p>`+
+ v.verdicts.map(a=>`<div class="agent"><b>${esc(AG[a.agent]||a.agent)}</b> <span class="${a.veto?'neg':'mut'}">${a.veto?'VETO':a.score}</span><div class="note">${esc(a.reasons.join(' · ')||'—')}</div></div>`).join('');drw.classList.add('on')}
+async function refresh(){
+ try{const s=await J('/api/status');$('hdr').innerHTML=`<span class="dot ok"></span>çalışıyor · ${dur(s.uptime_s)} · veri ${s.data_mb} MB · boş disk ${s.disk_free_gb} GB`;
+  if(tab==='ov'){const e=s.engine,p=s.pump||{};const pos=await J('/api/positions');
+   $('kpis').innerHTML=kpi('İzlenen yeni token',e.tokens,`${p.create||0} lansman bu bölümde`)+kpi('Ajan kararı',e.decisions,`${e.buys} alım · ${e.open} açık`)+kpi('Kağıt kâr/zarar',sol(pos.summary.pnl_sol,3)+' SOL',`${pos.summary.closed} kapanan · kazanma ${pct(pos.summary.win_rate)}`,pos.summary.pnl_sol>=0?'pos':'neg')+kpi('Doğrulanmış kural',e.rules,`akıllı cüzdan ${e.smart_wallets} · bot ${e.bots}`);
+   drawEq(pos.equity);
+   $('collectors').innerHTML=`<table><tr><th>Kayıtçı</th><th>Durum</th><th>Ayrıntı</th></tr>
+    <tr><td>pump.fun</td><td>${s.pump?'<span class="b buy">açık</span>':'<span class="b no">kapalı</span>'}</td><td class="mut">kaynak: ${p.mode||'—'} · işlem ${p.trade||0} · bekleyen ${p.backlog||0}</td></tr>
+    <tr><td>Diğer platformlar</td><td>${s.pools?'<span class="b buy">açık</span>':'<span class="b no">kapalı</span>'}</td><td class="mut">havuz ${s.pools?.pools||0} · işlem ${s.pools?.trades||0}</td></tr>
+    <tr><td>Gece eğitimi</td><td>${s.retrain.running?'<span class="b wait">çalışıyor</span>':'<span class="b no">bekliyor</span>'}</td><td class="mut">${s.retrain.last?'son: '+new Date(s.retrain.last*1000).toLocaleString('tr-TR'):'henüz çalışmadı'}</td></tr></table>`;
+   const d=await J('/api/decisions?limit=25');$('lastdec').innerHTML='<tr><th>Zaman</th><th>Token</th><th>Karar</th><th>Skor</th><th>mcap</th><th>Neden</th></tr>'+d.map(x=>`<tr class="click" data-i="${esc(x.mint)}"><td>${ago(x.t)} önce</td><td>${esc(x.symbol)}</td><td>${badge(x)}</td><td>${x.score}</td><td>${x.mcap_sol}</td><td class="mut">${esc((x.verdicts.find(a=>a.veto)||{reasons:[]}).reasons.join('; ').slice(0,80))}</td></tr>`).join('');
+   $('lastdec').onclick=ev=>{const r=ev.target.closest('tr[data-i]');if(!r)return;const x=d.find(z=>z.mint===r.dataset.i);showVerdict(x.symbol,x)}}
+  if(tab==='live'){const t=await J('/api/tokens?limit=80');const m=s.pump?.mode;$('livenote').textContent=m==='gecko'?'İşlemler GeckoTerminal\'den gecikmeli geliyor: kararlar lansmandan yaklaşık 5 dk sonra veriliyor. Ayarlar\'dan canlı kaynak ekleyebilirsin.':'Canlı işlem akışı açık.';
+   $('toks').innerHTML='<tr><th>Token</th><th>Yaş</th><th>mcap (SOL)</th><th>Curve</th><th>İşlem</th><th>Karar</th><th>Skor</th><th></th></tr>'+t.map(x=>`<tr class="click" data-i="${esc(x.mint)}"><td><b>${esc(x.symbol)}</b> <span class="mut">${esc(x.name.slice(0,18))}</span></td><td>${dur(x.age_s)}</td><td>${x.mcap_sol}</td><td><div class="bar"><i style="width:${Math.round(x.progress*100)}%"></i></div></td><td>${x.trades}</td><td>${badge(x.verdict)}</td><td>${x.verdict?x.verdict.score:''}</td><td>${x.open?'<span class="b buy">pozisyon</span>':''} <a href="https://pump.fun/coin/${esc(x.mint)}" target="_blank" rel="noopener">↗</a></td></tr>`).join('');
+   $('toks').onclick=ev=>{if(ev.target.tagName==='A')return;const r=ev.target.closest('tr[data-i]');if(!r)return;const x=t.find(z=>z.mint===r.dataset.i);showVerdict(x.symbol,x.verdict)}}
+  if(tab==='pos'){const p=await J('/api/positions');$('pk').innerHTML=kpi('Açık',p.open.length,'')+kpi('Kapanan',p.summary.closed,'')+kpi('Toplam kâr/zarar',sol(p.summary.pnl_sol,3)+' SOL','',p.summary.pnl_sol>=0?'pos':'neg')+kpi('Kazanma oranı',pct(p.summary.win_rate),'');
+   $('open').innerHTML='<tr><th>Token</th><th>Açılış</th><th>Boyut</th><th>Çarpan</th><th>Anlık k/z</th></tr>'+(p.open.map(x=>`<tr><td>${esc(x.symbol)}</td><td>${ago(x.opened_ms)} önce</td><td>${x.size_sol} SOL</td><td class="${x.mult>=1?'pos':'neg'}">${x.mult}x</td><td class="${x.unrealized_sol>=0?'pos':'neg'}">${sol(x.unrealized_sol)}</td></tr>`).join('')||'<tr><td colspan=5 class="mut">Açık pozisyon yok</td></tr>');
+   $('closed').innerHTML='<tr><th>Token</th><th>Kapanış</th><th>Boyut</th><th>Sonuç</th><th>Neden</th></tr>'+(p.closed.map(x=>`<tr><td>${esc(x.symbol)}</td><td>${ago(x.closed_ms)} önce</td><td>${x.size_sol}</td><td class="${x.realized_sol>=0?'pos':'neg'}">${sol(x.realized_sol)} SOL</td><td class="mut">${esc(x.reason)}</td></tr>`).join('')||'<tr><td colspan=5 class="mut">Henüz kapanan işlem yok</td></tr>')}
+  if(tab==='res'){const r=await J('/api/research');$('rtnote').textContent=r.retrain.running?'eğitim çalışıyor…':(r.retrain.last?'son eğitim: '+new Date(r.retrain.last*1000).toLocaleString('tr-TR'):'');$('rt').disabled=r.retrain.running;
+   $('rules').innerHTML='<tr><th>Kaynak</th><th>T</th><th>Kural</th><th>Çıkış</th><th>Geçtiği günler</th></tr>'+(r.rules.map(x=>`<tr><td>${x.label}</td><td>${x.T} sn</td><td><code>${esc(x.rule)}</code></td><td>${esc(x.exit)}</td><td>${x.days.join(', ')}</td></tr>`).join('')||'<tr><td colspan=5 class="mut">Henüz 2 farklı günde test geçen kural yok. Bu normal: ajanlar o zamana kadar alım yapmaz ya da sadece varsayılan süzgeçlerle karar verir.</td></tr>');
+   $('reps').innerHTML=r.reports.map(x=>`<div class="agent"><b>${x.date}</b> · ${x.label} · ${x.tokens} token · ${Number(x.tested||0).toLocaleString('tr-TR')} hipotez · plasebo <span class="${x.placebo?'neg':'pos'}">${x.placebo}</span> · test geçen <b>${x.passed.length}</b>${x.passed.slice(0,5).map(f=>`<div class="note">T=${f.T} <code>${esc(f.rule)}</code> ${esc(f.exit)} → test ort ${pct(f.test.mean)} (n=${f.test.n}), hepsini al ${pct(f.test_baseline_all_tokens.mean)}</div>`).join('')}${x.passed.length>5?`<div class="note">+${x.passed.length-5} kural daha</div>`:''}</div>`).join('')||'<p class="note">Henüz rapor yok. İlk gece eğitiminden sonra burada görünecek.</p>'}
+  if(tab==='log'){const l=await J('/api/logs');$('logs').innerHTML=l.map(x=>`<tr><td class="mut">${new Date(x.t).toLocaleString('tr-TR')}</td><td class="${x.level==='error'?'neg':''}">${esc(x.msg)}</td></tr>`).join('')}
+ }catch(e){console.error('refresh',e&&e.stack||e);$('hdr').innerHTML='<span class="dot bad"></span>sunucuya ulaşılamıyor'}
+}
+function drawEq(pts){const svg=$('eq');if(!pts.length){svg.innerHTML='';$('eqnote').textContent='Henüz kapanan kağıt işlem yok.';return}
+ const ys=pts.map(p=>p[1]).concat([0]),mn=Math.min(...ys),mx=Math.max(...ys),sp=(mx-mn)||1,n=pts.length;
+ const xy=pts.map((p,i)=>[(n===1?600:i/(n-1)*600),110-(p[1]-mn)/sp*100]);const z=110-(0-mn)/sp*100;
+ const last=pts[n-1][1];svg.innerHTML=`<line x1="0" x2="600" y1="${z}" y2="${z}" stroke="#2a3346" stroke-dasharray="4 4"/><polyline fill="none" stroke="${last>=0?'#2fd47a':'#ff5d6c'}" stroke-width="2" points="${xy.map(p=>p.join(',')).join(' ')}"/>`;
+ $('eqnote').textContent=`${n} kapanan işlem · son ${sol(last,3)} SOL`}
+const F1=[['decision_T','Karar anı (sn)','number'],['threshold','Alım eşiği (0-1)','number'],['require_strategy','Sadece doğrulanmış kural eşleşirse al','bool'],['bankroll_sol','Kağıt bakiye (SOL)','number'],['per_trade','İşlem başına bakiye oranı','number'],['max_open','En fazla açık pozisyon','number'],['daily_loss_limit','Günlük zarar limiti (oran)','number'],['tp','Kâr al (x)','number'],['sl','Stop (x)','number'],['trail','Takip eden stop (oran)','number'],['max_minutes','En uzun tutma (dk)','number']];
+const F2=[['pumpportal_api_key','PumpPortal API anahtarı','secret'],['solana_rpc','Özel Solana RPC URL','secret'],['record_pumpfun','pump.fun kaydı','bool'],['record_launchpads','Diğer platformlar kaydı','bool'],['retrain_hour','Gece eğitimi saati','number']];
+let S={};
+function field([k,l,t]){if(t==='bool')return `<label class="f">${l}<select data-k="${k}"><option value="1" ${S[k]?'selected':''}>Açık</option><option value="0" ${!S[k]?'selected':''}>Kapalı</option></select></label>`;
+ if(t==='secret')return `<label class="f">${l}<input type="password" data-k="${k}" placeholder="${S[k+'_set']?'kayıtlı (değiştirmek için yaz)':'boş'}"></label>`;
+ return `<label class="f">${l}<input type="number" step="any" data-k="${k}" value="${esc(S[k])}"></label>`}
+async function loadSettings(){S=await J('/api/settings');$('f1').innerHTML=F1.map(field).join('');$('f2').innerHTML=F2.map(field).join('')}
+$('save').onclick=async()=>{const b={};document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;b[k]=el.tagName==='SELECT'?el.value==='1':(el.type==='number'?Number(el.value):el.value)});
+ const r=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());$('savenote').textContent='Kaydedildi. '+(r.note||'');loadSettings()};
+$('rt').onclick=async()=>{await fetch('/api/retrain',{method:'POST'});refresh()};
+loadSettings();refresh();setInterval(refresh,3000);
+</script>
+</body>
+</html>

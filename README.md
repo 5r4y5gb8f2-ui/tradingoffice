@@ -24,3 +24,6 @@ python -m pytest -q tests
 ```
 
 GitHub Actions: `collect/trigger.txt` ilk satırındaki dakika kadar kayıt yapar ve veriyi `data/raw/` altına commit eder.
+
+## Windows programı
+Kurulum: [docs/WINDOWS_KURULUM.md](docs/WINDOWS_KURULUM.md) (çift tıkla kur, 7/24 arka planda çalışır, panel http://127.0.0.1:8765).
