@@ -1,0 +1,31 @@
+name: windows-release
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["app/**", "lab/**", "windows/**", "KURULUM.bat", "requirements-app.txt", ".github/workflows/release-windows.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: windows-release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zip
+        run: |
+          mkdir -p out/TradeOfficeLab
+          cp -r app lab windows docs KURULUM.bat requirements-app.txt README.md out/TradeOfficeLab/
+          [ -d data ] && cp -r data out/TradeOfficeLab/ || true
+          [ -d reports ] && cp -r reports out/TradeOfficeLab/ || true
+          find out -name __pycache__ -prune -exec rm -rf {} +
+          (cd out && zip -qr ../TradeOfficeLab.zip TradeOfficeLab)
+          ls -lh TradeOfficeLab.zip
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows-latest --yes --cleanup-tag || true
+          gh release create windows-latest TradeOfficeLab.zip --target "${{ github.sha }}" \
+            --title "Trade Office Lab (Windows)" \
+            --notes "İndir, zip'i bir klasöre çıkar, KURULUM.bat dosyasına çift tıkla. Ayrıntı: docs/WINDOWS_KURULUM.md. Kağıt üstü mod: gerçek para kullanılmaz."

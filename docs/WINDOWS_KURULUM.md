@@ -5,13 +5,13 @@ Program bilgisayarında arka planda 7/24 çalışır. pump.fun ve diğer platfor
 > Gerçek para kullanılmaz ve cüzdan bağlanmaz. Canlı işlem ayrı bir adım; ancak senin açık onayınla ve kurallar birkaç gün boyunca örneklem dışı testleri geçtikten sonra eklenir.
 
 ## 1. İndir
-1. https://github.com/5r4y5gb8f2-ui/tradingoffice adresini aç.
-2. Dal (branch) menüsünden `claude/project-thread-dns6u3` dalını seç.
-3. **Code → Download ZIP** ile indir ve örneğin `C:\TradeOfficeLab-app` klasörüne çıkar. Bulutta toplanan veriler de bu dosyanın içinde gelir.
+Şu bağlantıdan indir: https://github.com/5r4y5gb8f2-ui/tradingoffice/releases/download/windows-latest/TradeOfficeLab.zip
+
+Zip'e sağ tıkla, **Tümünü ayıkla** de ve örneğin `C:\TradeOfficeLab-app` klasörüne çıkar. Bulutta toplanan veriler de bu dosyanın içinde gelir.
 
 ## 2. Kur (bir kez)
-`windows\1_KUR.bat` dosyasına çift tıkla.
-- Python yoksa winget ile Python 3.12'yi kurar. Bu durumda pencere kapanınca `1_KUR.bat`'ı bir kez daha çalıştır.
+Klasördeki `KURULUM.bat` dosyasına çift tıkla.
+- Python yoksa winget ile Python 3.12'yi kurar. Bu durumda pencere kapanınca `KURULUM.bat`'ı bir kez daha çalıştır.
 - Gerekli paketleri kurar, buluttaki verileri `%USERPROFILE%\TradeOfficeLab` klasörüne kopyalar ve masaüstüne **Trade Office Lab** kısayolu ekler.
 - Windows "bilinmeyen yayıncı" uyarısı verirse: **Ek bilgi → Yine de çalıştır**.
 
@@ -40,4 +40,4 @@ Günde yaklaşık 100–300 MB veri birikir. Panelde boş disk alanı görünür
 - Özel bir Solana RPC adresi (Helius, QuickNode vb.).
 
 ## Güncelleme
-Yeni sürümü aynı şekilde indirip aynı klasörün üzerine çıkar ve `1_KUR.bat`'ı tekrar çalıştır. Verilerin `%USERPROFILE%\TradeOfficeLab` klasöründe kalır.
+Yeni sürümü aynı şekilde indirip aynı klasörün üzerine çıkar ve `KURULUM.bat`'ı tekrar çalıştır. Verilerin `%USERPROFILE%\TradeOfficeLab` klasöründe kalır.
