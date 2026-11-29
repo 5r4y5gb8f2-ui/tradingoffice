@@ -45,11 +45,14 @@ class Token:
 def iter_raw(paths) -> "iter[dict]":
     for p in sorted(paths):
         with gzip.open(p, "rt") as f:
-            for line in f:
-                try:
-                    yield json.loads(line)
-                except ValueError:
-                    continue
+            try:
+                for line in f:
+                    try:
+                        yield json.loads(line)
+                    except ValueError:
+                        continue
+            except (EOFError, OSError):
+                continue  # truncated file from a killed run: keep what was readable
 
 
 def _num(x, default=np.nan):
@@ -64,6 +67,8 @@ def load_tokens(paths) -> dict[str, Token]:
     rows: dict[str, list] = defaultdict(list)
     who: dict[str, list] = defaultdict(list)
     t0s: dict[str, dict] = {}
+    gpolls: dict[str, list] = defaultdict(list)
+    creates_sig: dict[str, str] = {}
     for r in iter_raw(paths):
         k = r.get("_k")
         m = r.get("mint")
@@ -78,6 +83,7 @@ def load_tokens(paths) -> dict[str, Token]:
                 dev_sol=_num(r.get("solAmount"), 0.0), dev_tok=_num(r.get("initialBuy"), 0.0),
                 v_sol0=_num(r.get("vSolInBondingCurve")), v_tok0=_num(r.get("vTokensInBondingCurve")),
                 uri=str(r.get("uri") or ""))
+            creates_sig[m] = r.get("signature") or ""
         elif k == "trade":
             vs, vt = _num(r.get("vSolInBondingCurve")), _num(r.get("vTokensInBondingCurve"))
             if not (np.isfinite(vs) and np.isfinite(vt)):
@@ -93,6 +99,8 @@ def load_tokens(paths) -> dict[str, Token]:
                 rows.setdefault("__migr__" + m, []).append(int(r["_t"]))
         elif k == "t0":
             t0s[m] = r
+        elif k == "gpoll":
+            gpolls[m].append(r)
         elif k == "meta":
             toks.setdefault(m, None)  # meta may arrive before create only in theory
             if toks.get(m) is not None:
@@ -101,6 +109,12 @@ def load_tokens(paths) -> dict[str, Token]:
             if toks.get(m) is not None:
                 toks[m].dex = r
     toks = {m: t for m, t in toks.items() if t is not None}
+    for m, polls in gpolls.items():
+        if m in toks and m not in rows:
+            rr, ww, gaps = _from_gecko(toks[m], polls, creates_sig.get(m, ""))
+            rows[m], who[m] = rr, ww
+            if m in t0s:
+                t0s[m]["gaps"] = gaps
     if t0s:
         # RPC mode: only tokens whose trades were actually fetched are usable (a token
         # without a t0 record was skipped, NOT necessarily untraded)
@@ -121,6 +135,73 @@ def load_tokens(paths) -> dict[str, Token]:
             t.tr = np.zeros((0, 7))
             t.traders = []
     return toks
+
+
+def _from_gecko(tok: Token, polls: list[dict], create_sig: str):
+    """Merge GeckoTerminal trade polls into curve-state rows.
+
+    Reserves are rebuilt from the create state with constant product
+    (k = vSol*vTok is invariant on the pump.fun curve). After a gap (a poll that
+    hit the 300-trade cap without overlapping the previous one) the state is
+    re-anchored from that trade's execution price.
+    """
+    from .gecko import iso_ms
+    seen, items, gaps = set(), [], 0
+    prev_newest = None
+    for p in sorted(polls, key=lambda x: x["_t"]):
+        tr = p.get("trades") or []
+        if tr and prev_newest is not None and len(tr) >= 300:
+            oldest = min(iso_ms(x["ts"]) for x in tr if x.get("ts"))
+            if oldest > prev_newest:
+                gaps += 1
+                items.append(("gap", oldest))
+        for x in reversed(tr):  # API returns newest first
+            key = (x.get("tx"), x.get("kind"), x.get("from_amt"), x.get("to_amt"), x.get("trader"))
+            if key in seen or not x.get("ts") or x.get("tx") == create_sig:
+                continue
+            seen.add(key)
+            items.append(("t", x))
+        if tr:
+            newest = max(iso_ms(x["ts"]) for x in tr if x.get("ts"))
+            prev_newest = newest if prev_newest is None else max(prev_newest, newest)
+    trs = [x for kind, x in items if kind == "t"]
+    gap_times = sorted(x for kind, x in items if kind == "gap")
+    trs.sort(key=lambda x: (iso_ms(x["ts"]), x.get("block") or 0))
+    vs, vt = tok.v_sol0, tok.v_tok0
+    if not (np.isfinite(vs) and np.isfinite(vt)):
+        vs, vt = curve.INITIAL_VIRTUAL_SOL, curve.INITIAL_VIRTUAL_TOKENS
+    k = vs * vt
+    bal: dict[str, float] = {}
+    if tok.creator and tok.dev_tok > 0:
+        bal[tok.creator] = tok.dev_tok
+    rows, who = [], []
+    gi = 0
+    last_ms, sub = None, 0
+    for x in trs:
+        ms = iso_ms(x["ts"])
+        buy = x.get("kind") == "buy"
+        try:
+            fa, ta = float(x.get("from_amt") or 0), float(x.get("to_amt") or 0)
+        except ValueError:
+            continue
+        sol, tokamt = (fa, ta) if buy else (ta, fa)
+        if sol <= 0 or tokamt <= 0:
+            continue
+        if gi < len(gap_times) and ms >= gap_times[gi]:
+            gi += 1
+            p = sol / tokamt
+            vs, vt = (k * p) ** 0.5, (k / p) ** 0.5
+        vt = vt - tokamt if buy else vt + tokamt
+        if vt <= 0:
+            continue
+        vs = k / vt
+        w = x.get("trader") or ""
+        bal[w] = max(0.0, bal.get(w, 0.0) + (tokamt if buy else -tokamt))
+        sub = sub + 1 if ms == last_ms else 0
+        last_ms = ms
+        rows.append((ms + min(sub, 999), 1.0 if buy else 0.0, sol, tokamt, vs, vt, bal[w]))
+        who.append(w)
+    return rows, who, gaps
 
 
 # ---------------------------------------------------------------- features

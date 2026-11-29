@@ -25,7 +25,10 @@ from pathlib import Path
 import aiohttp
 import websockets
 
+import heapq
+
 from .chain import Rpc
+from .gecko import Gecko
 
 WS_URL = os.environ.get("PUMPPORTAL_WS", "wss://pumpportal.fun/api/data")
 DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
@@ -47,7 +50,8 @@ class Sink:
         self.n = 0
 
     def write(self, rec: dict) -> None:
-        h = time.strftime("%Y%m%dT%H", time.gmtime(rec["_t"] / 1000))
+        now = time.gmtime()
+        h = time.strftime("%Y%m%dT%H", now) + f"{now.tm_min // 10}"
         if h != self.hour:
             self.close()
             self.hour = h
@@ -82,6 +86,11 @@ class Recorder:
         self.enrich_skipped = 0
         self.max_backlog = int(os.environ.get("ENRICH_MAX_BACKLOG", "400"))
         self.trade_ws = bool(os.environ.get("PUMPPORTAL_API_KEY"))
+        # trade source: private RPC if given (exact, fast), else GeckoTerminal polling
+        self.mode = "rpc" if os.environ.get("SOLANA_RPC") else "gecko"
+        tm = self.track_ms
+        self.poll_offsets = sorted({int(min(tm, x)) for x in (5 * 60_000, 15 * 60_000, tm)})
+        self.gheap: list = []
         self.stop = asyncio.Event()
 
     # ------------------------------------------------------------------ ws
@@ -122,7 +131,14 @@ class Recorder:
                 self.meta_q.put_nowait((mint, uri))
             curve_key = msg.get("bondingCurveKey")
             if curve_key:
-                if self.enrich_q.qsize() < self.max_backlog:
+                if self.mode == "gecko":
+                    if len(self.gheap) // len(self.poll_offsets) < self.max_backlog:
+                        for i, off in enumerate(self.poll_offsets):
+                            heapq.heappush(self.gheap, (t + off, i == len(self.poll_offsets) - 1, mint, curve_key))
+                    else:
+                        self.enrich_skipped += 1
+                        self.sink.write({"_t": t, "_k": "info", "enrich_skipped": mint})
+                elif self.enrich_q.qsize() < self.max_backlog:
                     self.enrich_q.put_nowait((t + self.track_ms, mint, curve_key, msg.get("signature")))
                 else:
                     self.enrich_skipped += 1
@@ -199,6 +215,9 @@ class Recorder:
                 return
             try:
                 evs, info = await rpc.trades(mint, curve_key, until_ts=int(due / 1000) + 5)
+                if info.get("incomplete"):
+                    self.sink.write({"_t": now_ms(), "_k": "info", "enrich_skipped": mint})
+                    continue
             except Exception as e:  # noqa: BLE001
                 self.sink.write({"_t": now_ms(), "_k": "info", "enrich_error": mint, "error": repr(e)[:200]})
                 continue
@@ -221,6 +240,36 @@ class Recorder:
                     "slot": ev["slot"]})
                 self.stats["trade"] += 1
             self.enrich_done += 1
+
+    async def gecko_worker(self, gk: Gecko, hard_deadline: float) -> None:
+        polls: dict[str, int] = {}
+        while True:
+            if time.time() > hard_deadline:
+                break
+            if not self.gheap:
+                if self.stop.is_set():
+                    break
+                await asyncio.sleep(1)
+                continue
+            due, final, mint, pool = self.gheap[0]
+            if due / 1000 > time.time():
+                await asyncio.sleep(min(1.0, due / 1000 - time.time()))
+                continue
+            heapq.heappop(self.gheap)
+            tr = await gk.trades(pool)
+            t = now_ms()
+            if tr is None:
+                self.sink.write({"_t": t, "_k": "info", "gecko_fail": mint, "final": final})
+                if final:
+                    self.enrich_skipped += 1
+                continue
+            polls[mint] = polls.get(mint, 0) + 1
+            self.sink.write({"_t": t, "_k": "gpoll", "mint": mint, "n": len(tr), "final": final,
+                             "trades": tr})
+            self.stats["trade"] += len(tr)
+            if final:
+                self.sink.write({"_t": t, "_k": "t0", "mint": mint, "src": "gecko", "polls": polls.pop(mint)})
+                self.enrich_done += 1
 
     # ------------------------------------------------------------ metadata
     async def meta_loop(self, session: aiohttp.ClientSession) -> None:
@@ -308,7 +357,7 @@ class Recorder:
         while not self.finished:
             await asyncio.sleep(60)
             s = dict(self.stats, tracked=len(self.tracked), rows=self.sink.n,
-                     enrich_done=self.enrich_done, enrich_backlog=self.enrich_q.qsize(),
+                     enrich_done=self.enrich_done, enrich_backlog=self.enrich_q.qsize() + len(self.gheap),
                      enrich_skipped=self.enrich_skipped)
             print(time.strftime("%H:%M:%S"), json.dumps(s), flush=True)
             self.sink.write({"_t": now_ms(), "_k": "info", "stats": s})
@@ -324,9 +373,16 @@ class Recorder:
         async with aiohttp.ClientSession(headers=headers) as session:
             rpc = Rpc(session, rps=float(os.environ.get("RPC_RPS", "3.5")))
             hard = self.deadline + self.track_ms / 1000 + self.extra_minutes * 60
+            rpc.deadline = hard
             tasks = [asyncio.create_task(c) for c in (
                 self.ws_loop(), self.prune_loop(), self.meta_loop(session))]
-            workers = [asyncio.create_task(self.enrich_worker(rpc, hard)) for _ in range(3)]
+            gk = Gecko(session)
+            gk.deadline = hard
+            if self.mode == "gecko":
+                workers = [asyncio.create_task(self.gecko_worker(gk, hard))]
+            else:
+                workers = [asyncio.create_task(self.enrich_worker(rpc, hard)) for _ in range(3)]
+            print("trade source:", self.mode, flush=True)
             while time.time() < self.deadline and not self.stop.is_set():
                 await asyncio.sleep(1)
             self.stop.set()
@@ -335,10 +391,13 @@ class Recorder:
             await asyncio.wait(tasks, timeout=30)
             print(f"recording stopped; finishing trade backfill (backlog {self.enrich_q.qsize()})", flush=True)
             status = asyncio.create_task(self.status_loop())
-            await asyncio.wait(workers)
+            await asyncio.wait(workers, timeout=max(1.0, hard - time.time() + 60))
+            for w in workers:
+                w.cancel()
             self.finished = True
             status.cancel()
             self.stats["rpc_calls"], self.stats["rpc_errors"] = rpc.calls, rpc.errors
+            self.stats["gecko_calls"], self.stats["gecko_errors"] = gk.calls, gk.errors
             print("taking DexScreener outcome snapshot for", len(self.all_mints), "mints", flush=True)
             await self.dex_snapshot(session, "end_of_run")
         self.sink.close()

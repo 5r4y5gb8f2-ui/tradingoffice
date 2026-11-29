@@ -32,7 +32,15 @@ jobs:
       - run: pip install -r requirements.txt
       - name: tests
         run: python -m pytest -q tests
+      - name: probe GeckoTerminal coverage of pump.fun curves
+        continue-on-error: true
+        run: |
+          mkdir -p data/probe
+          curl -s "https://api.geckoterminal.com/api/v2/networks/solana/tokens/4YvwqA8XQ6HR6RKs3QkGojbsgu6Amt4iQqyivRjcpump/pools" -o data/probe/token_pools.json || true
+          curl -s "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1" -o data/probe/new_pools.json || true
+          head -c 600 data/probe/token_pools.json; echo
       - name: record
+        timeout-minutes: 330
         env:
           SOLANA_RPC: ${{ secrets.SOLANA_RPC }}
         run: |
@@ -59,7 +67,7 @@ jobs:
         run: |
           git config user.name "collector-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/raw
+          git add data/raw data/probe
           git commit -m "data: pump.fun recording run ${{ github.run_id }}" || exit 0
           for i in 1 2 3 4; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0

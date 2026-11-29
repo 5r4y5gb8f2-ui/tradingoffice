@@ -100,9 +100,12 @@ class Rpc:
         self.last = 0.0
         self.calls = 0
         self.errors = 0
+        self.deadline = float("inf")   # unix time; after it every call returns None at once
 
     async def call(self, method: str, params: list, retries: int = 6):
         for attempt in range(retries):
+            if time.time() > self.deadline:
+                return None
             async with self.lock:
                 wait = self.last + self.min_gap - time.monotonic()
                 if wait > 0:
@@ -159,6 +162,9 @@ class Rpc:
             info["dense_until"] = ok[head - 1].get("blockTime")
         out = []
         for s in ok:
+            if time.time() > self.deadline:
+                info["incomplete"] = True
+                break
             tx = await self.call("getTransaction", [s["signature"], {
                 "encoding": "json", "maxSupportedTransactionVersion": 0, "commitment": "confirmed"}])
             for i, ev in enumerate(events_from_tx(tx)):

@@ -40,3 +40,22 @@ def test_build_and_agents(tmp_path):
     out = [dec.decide(r.to_dict()) for _, r in df.iterrows()]
     assert any(o.buy for o in out) or True
     assert all(len(o.verdicts) == 9 for o in out)
+
+
+def test_gecko_reconstruction():
+    from lab.dataset import Token, _from_gecko
+    tok = Token(mint="M", t0=0, creator="D", name="", symbol="", dev_sol=0, dev_tok=0,
+                v_sol0=30.0, v_tok0=1.073e9)
+    k = 30.0 * 1.073e9
+    # buy 1 SOL worth (no fee) then sell half the tokens
+    nv_sol = 31.0
+    got = 1.073e9 - k / nv_sol
+    t1 = {"tx": "a", "ts": "2026-11-29T10:00:01Z", "kind": "buy", "trader": "W", "from_amt": "1.0",
+          "to_amt": str(got), "block": 1}
+    t2 = {"tx": "b", "ts": "2026-11-29T10:00:05Z", "kind": "sell", "trader": "W", "from_amt": str(got / 2),
+          "to_amt": "0.49", "block": 2}
+    polls = [{"_t": 1, "trades": [t1]}, {"_t": 2, "trades": [t2, t1]}]  # newest first, overlap
+    rows, who, gaps = _from_gecko(tok, polls, "")
+    assert len(rows) == 2 and gaps == 0 and who == ["W", "W"]
+    assert abs(rows[0][4] - 31.0) < 1e-6          # vSol after buy
+    assert abs(rows[1][6] - got / 2) < 1e-3       # wallet balance after selling half
