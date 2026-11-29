@@ -12,7 +12,7 @@ if not defined PY (
   echo Python bulunamadi. Windows Paket Yoneticisi ^(winget^) ile Python 3.12 kuruluyor...
   winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements
   echo.
-  echo Python kuruldu. Bu pencereyi kapatip 1_KUR.bat dosyasini TEKRAR calistir.
+  echo Python kuruldu. Bu pencereyi kapatip KURULUM.bat dosyasini TEKRAR calistir.
   pause
   exit /b 0
 )
