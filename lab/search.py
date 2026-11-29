@@ -103,14 +103,14 @@ def _score(Mf: np.ndarray, R: np.ndarray, R2: np.ndarray, Vf: np.ndarray):
 def search(df: pd.DataFrame, exit_cols: list[str], T: int, min_n: int = 30,
            beam: int = 300, max_pairs_conds: int = 400, fdr_q: float = 0.05,
            top_valid: int = 10, verbose: bool = True, t_keep: float = 2.5,
-           max_eval: int = 3000) -> dict:
+           max_eval: int = 3000, features=None) -> dict:
     # t_keep only prunes bookkeeping: with >=1e4 tests BH can never pass t<2.5 anyway
     d = df[df["T"] == T].sort_values("t0")
     d = d[np.isfinite(d[exit_cols].to_numpy(float)).any(axis=1)]
     tr, va, te = chrono_split(d)
     if len(tr) < 5 * min_n:
         return {"T": T, "error": f"not enough data (train={len(tr)})"}
-    conds = make_conditions(tr)
+    conds = make_conditions(tr, features or FEATURES)
     E = len(exit_cols)
 
     def prep(x):

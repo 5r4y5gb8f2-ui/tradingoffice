@@ -1,0 +1,57 @@
+name: collect-launchpads
+
+# Read-only recorder for non-pump.fun launchpads (letsbonk, LaunchLab, Meteora, PumpSwap ...).
+# Separate job = separate runner = its own API rate limit. No wallet, no keys, no trading.
+on:
+  push:
+    paths:
+      - "collect/trigger_pools.txt"
+      - ".github/workflows/collect-pools.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: pools-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: tests
+        run: python -m pytest -q tests
+      - name: record
+        timeout-minutes: 330
+        run: |
+          read -r MIN TRACK < collect/trigger_pools.txt
+          python -m lab.cli record-pools --minutes "$MIN" --track-minutes "${TRACK:-30}" --out data/raw_pools
+      - name: summary
+        if: always()
+        run: python -m lab.cli build-pools --raw data/raw_pools --out /tmp/pools.parquet || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pools-${{ github.run_id }}
+          path: data/raw_pools
+          retention-days: 30
+      - name: commit data to this branch
+        if: always()
+        run: |
+          git config user.name "collector-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/raw_pools
+          git commit -m "data: launchpad recording run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i*15))
+          done
+          exit 1

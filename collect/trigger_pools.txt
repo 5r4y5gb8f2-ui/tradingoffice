@@ -1,0 +1,2 @@
+12 8
+# "<recording minutes> <tracking minutes>" for the launchpad recorder. Push to start a run.

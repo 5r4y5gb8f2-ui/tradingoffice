@@ -65,5 +65,6 @@ class Gecko:
                 "from_amt": a.get("from_token_amount"), "to_amt": a.get("to_token_amount"),
                 "from_token": a.get("from_token_address"), "to_token": a.get("to_token_address"),
                 "usd": a.get("volume_in_usd"),
+                "p_from_usd": a.get("price_from_in_usd"), "p_to_usd": a.get("price_to_in_usd"),
             })
         return out

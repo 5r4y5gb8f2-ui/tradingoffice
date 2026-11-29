@@ -67,6 +67,10 @@ def cmd_search(a):
     from .search import search
     df = pd.read_parquet(a.dataset)
     rcols = [c for c in df.columns if c.startswith("r_")]
+    feats = None
+    if "dex" in df.columns:  # multi-launchpad dataset
+        from .generic import GENERIC_FEATURES
+        feats = GENERIC_FEATURES + [c for c in df.columns if c.startswith("dex_")]
     if a.placebo:
         # Placebo / permutation null: outcomes shuffled across tokens (within each T).
         # Any rule that "passes" here is proof the search overfits -> trust nothing.
@@ -76,7 +80,8 @@ def cmd_search(a):
             df.loc[idx, rcols] = vals[rng.permutation(len(vals))]
     out = []
     for T in sorted(df["T"].unique()):
-        out.append(search(df, rcols, int(T), min_n=a.min_n, max_pairs_conds=a.pair_conds, beam=a.beam))
+        out.append(search(df, rcols, int(T), min_n=a.min_n, max_pairs_conds=a.pair_conds, beam=a.beam,
+                          features=feats))
     total = sum(o.get("hypotheses_tested", 0) for o in out)
     res = {"placebo": bool(a.placebo), "total_hypotheses_tested": total, "per_T": out}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
@@ -120,6 +125,27 @@ def cmd_paper(a):
     print(f"buy-everything mean={base.mean():+.3f} win={(base > 0).mean():.2%}")
 
 
+def cmd_record_pools(a):
+    from .pools import PoolRecorder
+    print(json.dumps(asyncio.run(PoolRecorder(Path(a.out), a.minutes, a.track_minutes).run())))
+
+
+def cmd_build_pools(a):
+    from .generic import build, load_pools
+    files = sorted(glob.glob(str(Path(a.raw) / "**" / "*.jsonl.gz"), recursive=True))
+    pools = load_pools(files)
+    df, _ = build(pools, decision_secs=tuple(a.T), track_minutes=a.track_minutes)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(a.out)
+    print(f"{len(files)} files, {len(pools)} pools, rows={len(df)} -> {a.out}")
+    if len(df):
+        print(df.drop_duplicates("pool")["dex"].value_counts().to_string())
+        rc = [c for c in df.columns if c.startswith("r_")]
+        for T, g in df.groupby("T"):
+            m = g[rc].mean().sort_values()
+            print(f"  T={T}s buy-everything best exit {m.index[-1][2:]} {m.iloc[-1]:+.3f} worst {m.iloc[0]:+.3f}")
+
+
 def cmd_synth(a):
     from .synthetic import generate
     p = generate(Path(a.out), n_tokens=a.n, signal=not a.noise, seed=a.seed)
@@ -147,6 +173,12 @@ def main():
     p.add_argument("--rules"); p.add_argument("--T", type=int, default=60)
     p.add_argument("--exit", default="tp2.0_sl0.6_t10_trNone"); p.add_argument("--threshold", type=float, default=0.62)
     p.set_defaults(fn=cmd_paper)
+    rp = sp.add_parser("record-pools"); rp.add_argument("--minutes", type=float, default=30)
+    rp.add_argument("--track-minutes", type=float, default=30); rp.add_argument("--out", default="data/raw_pools")
+    rp.set_defaults(fn=cmd_record_pools)
+    bp = sp.add_parser("build-pools"); bp.add_argument("--raw", default="data/raw_pools")
+    bp.add_argument("--out", default="data/pools.parquet"); bp.add_argument("--T", type=int, nargs="+", default=[60, 120, 300])
+    bp.add_argument("--track-minutes", type=float, default=30); bp.set_defaults(fn=cmd_build_pools)
     y = sp.add_parser("synth"); y.add_argument("--out", default="data/synth/synth.jsonl.gz")
     y.add_argument("--n", type=int, default=3000); y.add_argument("--noise", action="store_true")
     y.add_argument("--seed", type=int, default=0); y.set_defaults(fn=cmd_synth)

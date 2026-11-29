@@ -59,3 +59,15 @@ def test_gecko_reconstruction():
     assert len(rows) == 2 and gaps == 0 and who == ["W", "W"]
     assert abs(rows[0][4] - 31.0) < 1e-6          # vSol after buy
     assert abs(rows[1][6] - got / 2) < 1e-3       # wallet balance after selling half
+
+
+def test_generic_pools_pipeline():
+    import numpy as np
+    from lab.generic import build
+    meta = {"_t": 1000, "pool_created_at": None, "reserve_usd": "5000", "fdv_usd": "8000", "dex": "letsbonk-fun",
+            "quote": "So11111111111111111111111111111111111111112", "mint": "X"}
+    arr = np.array([[1000 + i * 10_000, i % 2, 20.0, 100.0, 1e-5 * (1 + 0.05 * i)] for i in range(60)])
+    pools = {"P": {"meta": meta, "t0": 0, "arr": arr, "who": [f"w{i % 7}" for i in range(60)]}}
+    df, rules = build(pools, decision_secs=(60,))
+    assert len(df) == 1 and df["dex_letsbonk-fun"].iloc[0] == 1.0
+    assert np.isfinite(df[[c for c in df.columns if c.startswith("r_")]].to_numpy()).all()
