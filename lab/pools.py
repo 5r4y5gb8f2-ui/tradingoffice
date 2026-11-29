@@ -27,7 +27,7 @@ SKIP_DEX = set(filter(None, os.environ.get("POOLS_SKIP_DEX", "pump-fun").split("
 
 class PoolRecorder:
     def __init__(self, out_dir: Path, minutes: float, track_minutes: float = 30, max_pools: int = 6000,
-                 rpm: float = 27, pages: int = 2):
+                 rpm: float = 20, pages: int = 1):
         self.run_id = "pools_" + time.strftime("%Y%m%dT%H%M%S", time.gmtime())
         self.sink = Sink(out_dir, self.run_id)
         self.deadline = time.time() + minutes * 60
@@ -73,7 +73,7 @@ class PoolRecorder:
                         continue
                     for i, off in enumerate(self.offsets):
                         heapq.heappush(self.heap, (c_ms + off, i == len(self.offsets) - 1, addr, base))
-            await asyncio.sleep(25)
+            await asyncio.sleep(30)
 
     async def poller(self, gk: Gecko, hard: float) -> None:
         polls: dict[str, int] = {}
