@@ -1,0 +1,22 @@
+{
+ "date": "2026-11-30",
+ "label": "launchpads",
+ "tokens": 815,
+ "span_hours": 9.925,
+ "total_hypotheses_tested": 0,
+ "placebo_test_passes": 0,
+ "per_T": [
+  {
+   "T": 60,
+   "error": "not enough data (train=0)"
+  },
+  {
+   "T": 120,
+   "error": "not enough data (train=0)"
+  },
+  {
+   "T": 300,
+   "error": "not enough data (train=0)"
+  }
+ ]
+}
