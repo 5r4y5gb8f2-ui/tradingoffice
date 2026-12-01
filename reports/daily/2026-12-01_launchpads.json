@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-01",
+ "label": "launchpads",
+ "tokens": 2324,
+ "span_hours": 34.917222,
+ "total_hypotheses_tested": 45634320,
+ "placebo_test_passes": 0,
+ "per_T": [
+  {
+   "T": 60,
+   "error": "not enough data (train=95)"
+  },
+  {
+   "T": 120,
+   "rows": {
+    "train": 353,
+    "valid": 134,
+    "test": 869
+   },
+   "n_conditions": 422,
+   "hypotheses_tested": 12013320,
+   "fdr_survivors": 4980851,
+   "robust_train": 0,
+   "valid_survivors": 0,
+   "train_baseline_best_exit_mean": -6.45954,
+   "finals": []
+  },
+  {
+   "T": 300,
+   "rows": {
+    "train": 490,
+    "valid": 181,
+    "test": 1441
+   },
+   "n_conditions": 427,
+   "hypotheses_tested": 12013620,
+   "fdr_survivors": 0,
+   "robust_train": 0,
+   "valid_survivors": 0,
+   "train_baseline_best_exit_mean": 66.572802,
+   "finals": []
+  }
+ ]
+}
