@@ -1,0 +1,70 @@
+{
+ "date": "2026-12-02",
+ "label": "pumpfun",
+ "tokens": 4316,
+ "span_hours": 57.660368,
+ "total_hypotheses_tested": 96163560,
+ "placebo_test_passes": 0,
+ "per_T": [
+  {
+   "T": 30,
+   "rows": {
+    "train": 1940,
+    "valid": 699,
+    "test": 1508
+   },
+   "n_conditions": 551,
+   "hypotheses_tested": 12021060,
+   "fdr_survivors": 92135,
+   "robust_train": 2974,
+   "valid_survivors": 0,
+   "train_baseline_best_exit_mean": 0.049498,
+   "finals": []
+  },
+  {
+   "T": 60,
+   "rows": {
+    "train": 1956,
+    "valid": 698,
+    "test": 1506
+   },
+   "n_conditions": 539,
+   "hypotheses_tested": 12020340,
+   "fdr_survivors": 233150,
+   "robust_train": 2966,
+   "valid_survivors": 0,
+   "train_baseline_best_exit_mean": 0.151464,
+   "finals": []
+  },
+  {
+   "T": 120,
+   "rows": {
+    "train": 1936,
+    "valid": 697,
+    "test": 1501
+   },
+   "n_conditions": 537,
+   "hypotheses_tested": 12020220,
+   "fdr_survivors": 0,
+   "robust_train": 0,
+   "valid_survivors": 0,
+   "train_baseline_best_exit_mean": 0.426949,
+   "finals": []
+  },
+  {
+   "T": 300,
+   "rows": {
+    "train": 1933,
+    "valid": 696,
+    "test": 1498
+   },
+   "n_conditions": 543,
+   "hypotheses_tested": 12020580,
+   "fdr_survivors": 0,
+   "robust_train": 0,
+   "valid_survivors": 0,
+   "train_baseline_best_exit_mean": -0.011426,
+   "finals": []
+  }
+ ]
+}
